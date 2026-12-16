@@ -21,7 +21,7 @@
  <script>
    
    
-   
+
    {
      const tema = document.createElement('style');
      tema.type = 'text/tailwindcss';
@@ -60,6 +60,50 @@
  <a class="saltar" href="#cita" data-ir="cita">Saltar a pedir cita</a>
  
  <!-- ===== INTERFAZ (Vicky): menú, barra de recorrido e INFO ===== -->
+  <!--  Interfaz fija  -->
+  <header class="ui">
+    <!-- Menú -->
+    <a class="peg logo md:scale-100" href="#inicio" data-ir="inicio" aria-label="OVERGROWN, volver al inicio" style="--w: 292px; --h: 92px; --r: -3deg; font-size: 22px"><svg viewBox="0 0 292 92" aria-hidden="true" ><path d="M46.0,8 H246.0 A38.0,38.0 0 0 1 246.0,84 H46.0 A38.0,38.0 0 0 1 46.0,8 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M46.0,8 H246.0 A38.0,38.0 0 0 1 246.0,84 H46.0 A38.0,38.0 0 0 1 46.0,8 Z" fill="#F4F2EC"></path></svg><span><img src="img/logo/imagotipo.svg" alt="">OVERGROWN®</span></a>
+    <nav class="nav-escritorio hidden xl:block" aria-label="Principal">
+      <button class="peg " type="button" data-info aria-haspopup="dialog" style="--w: 116px; --h: 116px; --r: 5deg; color: #F4F2EC; font-size: 15px; left: 322px; top: 14px;"><svg viewBox="0 0 220 220" aria-hidden="true" ><path d="M110.0,12.0 L137.0,72.8 L203.2,79.7 L153.7,124.2 L167.6,189.3 L110.0,156.0 L52.4,189.3 L66.3,124.2 L16.8,79.7 L83.0,72.8 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M110.0,12.0 L137.0,72.8 L203.2,79.7 L153.7,124.2 L167.6,189.3 L110.0,156.0 L52.4,189.3 L66.3,124.2 L16.8,79.7 L83.0,72.8 Z" fill="#00865E"></path></svg><span>INFO</span></button>
+      <a class="peg " href="#inicio" data-ir="inicio" style="--w: 130px; --h: 72px; --r: -7deg; color: #161616; font-size: 15px; right: 500px; top: 30px;"><svg viewBox="0 0 130 72" aria-hidden="true" ><path d="M8,36 A57,28 0 1 1 122,36 A57,28 0 1 1 8,36 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M8,36 A57,28 0 1 1 122,36 A57,28 0 1 1 8,36 Z" fill="#F3F500"></path></svg><span>INICIO</span></a>
+      <a class="peg " href="#revista" data-ir="revista" style="--w: 150px; --h: 70px; --r: 4deg; color: #161616; font-size: 15px; right: 340px; top: 31px;"><svg viewBox="0 0 150 70" aria-hidden="true" ><path d="M35.0,8 H115.0 A27.0,27.0 0 0 1 115.0,62 H35.0 A27.0,27.0 0 0 1 35.0,8 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M35.0,8 H115.0 A27.0,27.0 0 0 1 115.0,62 H35.0 A27.0,27.0 0 0 1 35.0,8 Z" fill="#F39DCE"></path></svg><span>REVISTA</span></a>
+      <a class="peg " href="#servicios" data-ir="servicios" style="--w: 150px; --h: 64px; --r: -6deg; color: #F4F2EC; font-size: 15px; right: 174px; top: 34px;"><svg viewBox="0 0 150 64" aria-hidden="true" ><path d="M22,8 H128 A14,14 0 0 1 142,22 V42 A14,14 0 0 1 128,56 H22 A14,14 0 0 1 8,42 V22 A14,14 0 0 1 22,8 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M22,8 H128 A14,14 0 0 1 142,22 V42 A14,14 0 0 1 128,56 H22 A14,14 0 0 1 8,42 V22 A14,14 0 0 1 22,8 Z" fill="#0047BB"></path></svg><span>SERVICIOS</span></a>
+      <a class="peg " href="#cita" data-ir="cita" style="--w: 131px; --h: 92px; --r: -4deg; color: #F4F2EC; font-size: 15px; right: 20px; top: 21px;"><svg viewBox="0 0 150 92" aria-hidden="true" ><path d="M8,8 H104.0 L142,46.0 L104.0,84 H8 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M8,8 H104.0 L142,46.0 L104.0,84 H8 Z" fill="#FF321C"></path></svg><span>PIDE<br>CITA →</span></a>
+    </nav>
+    <button class="peg boton-menu md:right-6 md:top-4 xl:hidden" type="button" aria-expanded="false" aria-controls="capa-menu" style="--w: 84px; --h: 84px; --r: 8deg; color: #161616; font-size: 15px;"><svg viewBox="0 0 220 220" aria-hidden="true" ><path d="M110.0,10.0 L127.8,32.0 L153.4,19.9 L159.9,47.5 L188.2,47.7 L182.1,75.3 L207.5,87.7 L190.0,110.0 L207.5,132.3 L182.1,144.7 L188.2,172.3 L159.9,172.5 L153.4,200.1 L127.8,188.0 L110.0,210.0 L92.2,188.0 L66.6,200.1 L60.1,172.5 L31.8,172.3 L37.9,144.7 L12.5,132.3 L30.0,110.0 L12.5,87.7 L37.9,75.3 L31.8,47.7 L60.1,47.5 L66.6,19.9 L92.2,32.0 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M110.0,10.0 L127.8,32.0 L153.4,19.9 L159.9,47.5 L188.2,47.7 L182.1,75.3 L207.5,87.7 L190.0,110.0 L207.5,132.3 L182.1,144.7 L188.2,172.3 L159.9,172.5 L153.4,200.1 L127.8,188.0 L110.0,210.0 L92.2,188.0 L66.6,200.1 L60.1,172.5 L31.8,172.3 L37.9,144.7 L12.5,132.3 L30.0,110.0 L12.5,87.7 L37.9,75.3 L31.8,47.7 L60.1,47.5 L66.6,19.9 L92.2,32.0 Z" fill="#F3F500"></path></svg><span>MENÚ</span></button>
+  </header>
+
+  <!-- Capa del menú en móvil y tablet -->
+  <div class="capa-menu" id="capa-menu" role="dialog" aria-modal="true" aria-label="Menú">
+    <button class="peg cerrar" type="button" aria-label="Cerrar el menú" style="--w: 84px; --h: 84px; --r: -8deg; color: #161616; font-size: 13px;"><svg viewBox="0 0 220 220" aria-hidden="true" ><path d="M110.0,10.0 L127.8,32.0 L153.4,19.9 L159.9,47.5 L188.2,47.7 L182.1,75.3 L207.5,87.7 L190.0,110.0 L207.5,132.3 L182.1,144.7 L188.2,172.3 L159.9,172.5 L153.4,200.1 L127.8,188.0 L110.0,210.0 L92.2,188.0 L66.6,200.1 L60.1,172.5 L31.8,172.3 L37.9,144.7 L12.5,132.3 L30.0,110.0 L12.5,87.7 L37.9,75.3 L31.8,47.7 L60.1,47.5 L66.6,19.9 L92.2,32.0 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M110.0,10.0 L127.8,32.0 L153.4,19.9 L159.9,47.5 L188.2,47.7 L182.1,75.3 L207.5,87.7 L190.0,110.0 L207.5,132.3 L182.1,144.7 L188.2,172.3 L159.9,172.5 L153.4,200.1 L127.8,188.0 L110.0,210.0 L92.2,188.0 L66.6,200.1 L60.1,172.5 L31.8,172.3 L37.9,144.7 L12.5,132.3 L30.0,110.0 L12.5,87.7 L37.9,75.3 L31.8,47.7 L60.1,47.5 L66.6,19.9 L92.2,32.0 Z" fill="#F3F500"></path></svg><span>CERRAR</span></button>
+    <nav class="pegs" aria-label="Menú móvil">
+      <a class="peg " href="#inicio" data-ir="inicio" style="--w: 150px; --h: 150px; --r: -10deg; color: #161616; font-size: 18px; left: 28px; top: 112px; scale: 1;"><svg viewBox="0 0 220 220" aria-hidden="true" ><path d="M110.0,12.0 L137.0,72.8 L203.2,79.7 L153.7,124.2 L167.6,189.3 L110.0,156.0 L52.4,189.3 L66.3,124.2 L16.8,79.7 L83.0,72.8 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M110.0,12.0 L137.0,72.8 L203.2,79.7 L153.7,124.2 L167.6,189.3 L110.0,156.0 L52.4,189.3 L66.3,124.2 L16.8,79.7 L83.0,72.8 Z" fill="#F3F500"></path></svg><span>INICIO</span></a>
+      <a class="peg " href="#revista" data-ir="revista" style="--w: 200px; --h: 92px; --r: 6deg; color: #161616; font-size: 22px; left: 166px; top: 150px; scale: 1;"><svg viewBox="0 0 200 92" aria-hidden="true" ><path d="M46.0,8 H154.0 A38.0,38.0 0 0 1 154.0,84 H46.0 A38.0,38.0 0 0 1 46.0,8 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M46.0,8 H154.0 A38.0,38.0 0 0 1 154.0,84 H46.0 A38.0,38.0 0 0 1 46.0,8 Z" fill="#F39DCE"></path></svg><span>REVISTA</span></a>
+      <a class="peg " href="#servicios" data-ir="servicios" style="--w: 150px; --h: 150px; --r: -4deg; color: #F4F2EC; font-size: 17px; left: 25px; top: 286px; scale: 0.85;"><svg viewBox="0 0 220 220" aria-hidden="true" ><path d="M110,12 A98,98 0 1 1 109.9,12 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M110,12 A98,98 0 1 1 109.9,12 Z" fill="#0047BB"></path></svg><span>SERVICIOS</span></a>
+      <a class="peg " href="#silla" data-ir="silla" style="--w: 150px; --h: 150px; --r: 9deg; color: #161616; font-size: 18px; left: 210px; top: 300px; scale: 0.85;"><svg viewBox="0 0 220 220" aria-hidden="true" ><path d="M110.0,10.0 L127.8,32.0 L153.4,19.9 L159.9,47.5 L188.2,47.7 L182.1,75.3 L207.5,87.7 L190.0,110.0 L207.5,132.3 L182.1,144.7 L188.2,172.3 L159.9,172.5 L153.4,200.1 L127.8,188.0 L110.0,210.0 L92.2,188.0 L66.6,200.1 L60.1,172.5 L31.8,172.3 L37.9,144.7 L12.5,132.3 L30.0,110.0 L12.5,87.7 L37.9,75.3 L31.8,47.7 L60.1,47.5 L66.6,19.9 L92.2,32.0 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M110.0,10.0 L127.8,32.0 L153.4,19.9 L159.9,47.5 L188.2,47.7 L182.1,75.3 L207.5,87.7 L190.0,110.0 L207.5,132.3 L182.1,144.7 L188.2,172.3 L159.9,172.5 L153.4,200.1 L127.8,188.0 L110.0,210.0 L92.2,188.0 L66.6,200.1 L60.1,172.5 L31.8,172.3 L37.9,144.7 L12.5,132.3 L30.0,110.0 L12.5,87.7 L37.9,75.3 L31.8,47.7 L60.1,47.5 L66.6,19.9 L92.2,32.0 Z" fill="#ED36DA"></path></svg><span>TU SILLA</span></a>
+      <a class="peg " href="#cita" data-ir="cita" style="--w: 270px; --h: 150px; --r: -3deg; color: #F4F2EC; font-size: 24px; left: 34px; top: 470px; scale: 1;"><svg viewBox="0 0 270 150" aria-hidden="true" ><path d="M8,8 H195.0 L262,75.0 L195.0,142 H8 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M8,8 H195.0 L262,75.0 L195.0,142 H8 Z" fill="#FF321C"></path></svg><span>PIDE CITA →</span></a>
+    </nav>
+    <div class="datos md:grid-cols-[1fr_1fr_2fr] md:mx-16">
+      <p>Calle del Césped, 12<br>30011 Murcia<br>hola@overgrown.com</p>
+      <p>Martes a sábado<br>10:00–14:00 | 16:00–20:00<br>Dom. y lun., cerrado</p>
+      <p>Modelos 3D, ilustraciones e iconos: propios del equipo<br>Sergio Buitrago, Victoria Eng y Sofía Piedrahita<br>Tipografías: Archivo Black y Space Grotesk (OFL)</p>
+    </div>
+  </div>
+
+  <!-- Tarjeta INFO -->
+  <dialog class="info" aria-labelledby="titulo-info">
+    <div class="tarjeta-info">
+      <h2 class="titular" id="titulo-info">INFO</h2>
+      <dl>
+        <dt>Dónde</dt><dd>Calle del Césped, 12 | 30011 Murcia</dd>
+        <dt>Cuándo</dt><dd>Martes a sábado · 10:00–14:00 | 16:00–20:00</dd>
+        <dt>Contacto</dt><dd>hola@overgrown.com</dd>
+        <dt>Créditos</dt><dd>Modelos 3D (la Tierra y la silla), ilustraciones e iconos: propios del equipo (Sergio Buitrago, Victoria Eng y Sofía Piedrahita). Tipografías: Archivo Black y Space Grotesk (Google Fonts, OFL).</dd>
+      </dl>
+      <form method="dialog"><button class="peg " type="submit" style="--w: 130px; --h: 72px; --r: -7deg; color: #161616; font-size: 15px;"><svg viewBox="0 0 130 72" aria-hidden="true" ><path d="M8,36 A57,28 0 1 1 122,36 A57,28 0 1 1 8,36 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M8,36 A57,28 0 1 1 122,36 A57,28 0 1 1 8,36 Z" fill="#F3F500"></path></svg><span>CERRAR</span></button></form>
+    </div>
+  </dialog>
  <!-- ===== FIN INTERFAZ (Vicky) ===== -->
  
  <main>
