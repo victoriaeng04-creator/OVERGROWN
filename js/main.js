@@ -36,7 +36,21 @@ OG.$$('model-viewer').forEach((mv) => {
 });
  
 /* ===== PARTE DE VICKY: 01 Espacio, 02 El barrio y 03 Era pelo ===== */
-const capa = OG.$('#capa-menu');
+
+/* ===== FIN PARTE DE VICKY ===== */
+ 
+ 
+/* ===== PARTE DE SERGIO: 04 Revista y 05 Servicios ===== */
+ 
+/* ===== FIN PARTE DE SERGIO ===== */
+ 
+ 
+/* ===== PARTE DE SOFÍA: 06 Tu silla, 07 Pide hora y 08 De vuelta ===== */
+ 
+/* ===== FIN PARTE DE SOFÍA ===== */
+ 
+/* ===== INTERFAZ (Vicky): menú, INFO y barra de recorrido ===== */
+ const capa = OG.$('#capa-menu');
 const botonMenu = OG.$('.boton-menu');
 
 function abrirMenu() {
@@ -65,20 +79,34 @@ const info = OG.$('dialog.info');
 OG.$('[data-info]').addEventListener('click', () => info.showModal());
 info.addEventListener('click', (e) => { if (e.target === info) info.close(); });
 
-/* ===== FIN PARTE DE VICKY ===== */
- 
- 
-/* ===== PARTE DE SERGIO: 04 Revista y 05 Servicios ===== */
- 
-/* ===== FIN PARTE DE SERGIO ===== */
- 
- 
-/* ===== PARTE DE SOFÍA: 06 Tu silla, 07 Pide hora y 08 De vuelta ===== */
- 
-/* ===== FIN PARTE DE SOFÍA ===== */
- 
-/* ===== INTERFAZ (Vicky): menú, INFO y barra de recorrido ===== */
- 
+/*  Barra de recorrido */
+const ui = OG.$('.ui');
+const textoSeccion = OG.$('.seccion-actual');
+let actual = -1;
+
+function barra() {
+  const tramos = [...OG.tramos].sort((a, b) => a.numero - b.numero);
+  if (!tramos.length) return;
+  const y = OG.lenis.scroll;
+  const inicios = tramos.map((t) => t.inicio()).concat(OG.fin());
+
+  let i = 0;
+  while (i < tramos.length - 1 && y >= inicios[i + 1]) i++;
+
+  const dentro = gsap.utils.clamp(0, 1, (y - inicios[i]) / (inicios[i + 1] - inicios[i] || 1));
+  const avance = gsap.utils.clamp(0, 1, (tramos[i].numero - 1 + dentro) / 8);
+  ui.style.setProperty('--avance', `${(avance * 100).toFixed(2)}%`);
+
+  if (i !== actual) {
+    actual = i;
+    textoSeccion.textContent = tramos[i].nombre;
+    ui.style.setProperty('--tinta-ui', tramos[i].tinta);
+  }
+}
+OG.lenis.on('scroll', barra);
+ScrollTrigger.addEventListener('refresh', barra);
+barra();
+
 /* ===== FIN INTERFAZ (Vicky) ===== */
  
 /*  Pegatinas arrastrables (solo con ratón)  */

@@ -83,6 +83,20 @@
   .tarjeta-info dd { margin: 0; }
   .tarjeta-info form { margin-top: 16px; }
 }
+/* ----- Barra de recorrido ----- */
+@layer components {
+  .barra { position: absolute; left: 32px; right: 32px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; color: var(--tinta-ui, var(--color-papel)); transition: color .3s; }
+  .barra .centro { display: flex; align-items: center; gap: 16px; }
+  .pista { position: relative; width: 320px; height: 14px; }
+  .pista::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: currentColor; opacity: .25; }
+  .pista i { position: absolute; top: 2px; width: 2px; height: 10px; margin-left: -1px; background: currentColor; opacity: .55; }
+  .pista b { position: absolute; left: 0; top: 5px; width: var(--avance, 0%); height: 4px; background: currentColor; }
+  .pista b::after { content: ""; position: absolute; right: -6px; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
+  .barra-lateral { position: absolute; right: 3px; top: 120px; bottom: 120px; width: 9px; color: var(--tinta-ui, var(--color-papel)); transition: color .3s; }
+  .barra-lateral::before { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; background: currentColor; opacity: .25; }
+  .barra-lateral i { position: absolute; left: 0; width: 9px; height: 2px; margin-top: -1px; background: currentColor; opacity: .55; }
+  .barra-lateral b { position: absolute; top: 0; left: 3px; width: 4px; height: var(--avance, 0%); background: currentColor; }
+}
 /* ===== FIN PARTE DE VICKY ===== */
  
 /* ===== PARTE DE SERGIO: 04 Revista y 05 Servicios ===== */
