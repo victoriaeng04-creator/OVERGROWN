@@ -36,7 +36,64 @@ OG.$$('model-viewer').forEach((mv) => {
 });
  
 /* ===== PARTE DE VICKY: 01 Espacio, 02 El barrio y 03 Era pelo ===== */
+/* ----- 01 · Espacio: la portada se va, la Tierra gira sola hasta Murcia y el giro se bloquea.
+   #viaje es una sola escena fijada (pin + scrub) con el timeline OG.tlViaje; el 02 sigue en el mismo timeline. ----- */
+OG.tlViaje = gsap.timeline({ defaults: { ease: 'none' } });
+OG.stViaje = ScrollTrigger.create({
+  trigger: '#viaje', start: 'top top', end: '+=650%',
+  pin: true, scrub: OG.scrub(), animation: OG.tlViaje, invalidateOnRefresh: true,
+});
 
+OG.scrollDe = (t) => OG.stViaje.start + (OG.stViaje.end - OG.stViaje.start) * (t / Math.max(OG.tlViaje.duration(), 0.001));
+
+const tierra = OG.$('#tierra');
+const tl = OG.tlViaje;
+let thetaInicio = -120;
+const giro = { k: 0 };
+
+gsap.set('#viaje .tierra-caja', { xPercent: -50, yPercent: -50, scale: 0.5, autoAlpha: 0 });
+gsap.set('#viaje .palo', { scaleY: 0 });
+gsap.set(['#viaje .cartel', '#viaje .aviso-giro', '#viaje .texto-tierra'], { autoAlpha: 0 });
+gsap.set('#viaje .peg-llegados', { scale: 0 });
+
+tl
+
+  .to('#viaje .portada', { filter: 'blur(18px)', autoAlpha: 0, scale: 1.08, duration: 1 }, 0)
+  .to('#viaje .tierra-caja', { scale: 1, autoAlpha: 1, duration: 1, ease: 'power2.out' }, 0.3)
+
+  .addLabel('girar', 1.3)
+  .to(giro, {
+    k: 1, duration: 1, ease: 'power2.inOut',
+    onUpdate: () => { if (giro.k > 0) tierra.cameraOrbit = `${OG.mezcla(thetaInicio, 0, giro.k)}deg 60deg 105%`; },
+  }, 'girar')
+
+  .to('#viaje .palo', { scaleY: 1, duration: 0.5, ease: 'power3.out' }, 1.9)
+  .to('#viaje .cartel', { autoAlpha: 1, duration: 0.4 }, 2.3)
+  .from('#viaje .cartel', { scale: 0.6, rotation: -14, duration: 0.4, ease: 'back.out(2)' }, 2.3)
+  .to(['#viaje .aviso-giro', '#viaje .texto-tierra'], { autoAlpha: 1, duration: 0.4 }, 2.4)
+  .to('#viaje .peg-llegados', { scale: 1, duration: 0.4, ease: 'back.out(2)' }, 2.5)
+
+  .addLabel('bloqueo', 2.9)
+  .to({}, { duration: 1 }, 'bloqueo');
+
+OG.tramo(1, '01 / 08 — Espacio', '#F4F2EC', () => 0);
+
+
+tl.eventCallback('onUpdate', () => {
+  const libre = tl.time() < tl.labels.girar;
+  tierra.toggleAttribute('camera-controls', libre);
+
+  if (libre && tierra.getCameraOrbit) thetaInicio = (tierra.getCameraOrbit().theta * 180) / Math.PI;
+});
+
+
+OG.puntoBloqueo = () => OG.scrollDe(tl.labels.bloqueo + 0.5);
+OG.alBloqueo = () => {
+  const suavizado = OG.stViaje.getTween();
+  if (suavizado) suavizado.progress(1);
+  tierra.cameraOrbit = '0deg 60deg 105%';
+  if (tierra.jumpCameraToGoal) tierra.jumpCameraToGoal();
+};
 /* ===== FIN PARTE DE VICKY ===== */
  
  
