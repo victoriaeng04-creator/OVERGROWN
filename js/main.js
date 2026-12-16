@@ -135,6 +135,22 @@ gsap.from('#viaje .ciudad .titulo', {
   y: 80, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.6)',
   scrollTrigger: { trigger: '#viaje', start: () => OG.scrollDe(5.8), toggleActions: 'play none none reverse' },
 });
+
+OG.tlCabeza = gsap.timeline({ defaults: { ease: 'none' } });
+OG.stCabeza = ScrollTrigger.create({
+  trigger: '#cabeza', start: 'top top', end: '+=320%',
+  pin: true, scrub: OG.scrub(), animation: OG.tlCabeza, invalidateOnRefresh: true,
+});
+
+OG.tlCabeza
+  // el titular se va hacia arriba
+  .to('.pelo-texto', { autoAlpha: 0, y: -40, duration: 0.5 }, 0.3)
+  // 0 → 1 · el lienzo sube media pantalla: la cara la llena y ya no se ve pelo
+  .to('.lienzo', { y: () => -innerHeight * 0.5, duration: 1, ease: 'power1.inOut' }, 0)
+  // los ojos pasan de mirar el pelo (arriba) a mirar la revista (abajo)
+  .to('.pupila', { attr: { transform: 'translate(-14 34)' }, duration: 0.9, ease: 'power2.inOut' }, 0.1);
+
+OG.tramo(3, '03 / 08 — Era pelo', '#161616', () => OG.stCabeza.start);
 /* ===== FIN PARTE DE VICKY ===== */
  
  
