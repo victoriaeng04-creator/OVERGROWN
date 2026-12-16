@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Bote de tratamiento</title>
+  <polygon points="78,20 126,24 122,46 76,42" fill="#FF321C"/>
+  <polygon points="56,44 150,52 136,190 36,176" fill="#0047BB"/>
+  <polygon points="64,92 138,98 132,140 58,134" fill="#F4F2EC"/>
+  <text x="98" y="124" font-family="Archivo Black, Arial Black, sans-serif" font-size="22" text-anchor="middle" transform="rotate(6 98 118)" fill="#161616">HAIR.</text>
+</svg>

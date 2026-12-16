@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Tijeras</title>
+  <polygon points="20,40 70,34 122,92 116,100" fill="#F4F2EC"/>
+  <polygon points="140,10 152,22 124,92 116,88" fill="#F4F2EC"/>
+  <polygon points="118,98 176,106 192,140 150,168 128,140" fill="#0047BB"/>
+  <polygon points="150,120 170,124 168,136" fill="#FF321C"/>
+  <polygon points="112,104 124,150 100,194 70,188 66,160" fill="#0047BB"/>
+  <polygon points="88,150 98,140 100,166" fill="#FF321C"/>
+  <circle cx="118" cy="96" r="8" fill="#F3F500"/>
+</svg>

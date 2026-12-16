@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Tubo de tinte</title>
+  <polygon points="60,30 170,66 144,150 36,112" fill="#3B8A55"/>
+  <polygon points="76,54 150,78 132,130 60,104" fill="#F3F500"/>
+  <polygon points="64,124 128,146 116,178 52,156" fill="#161616"/>
+  <polygon points="22,150 44,136 52,174 30,186" fill="#0047BB"/>
+  <polygon points="166,130 190,150 176,180 152,172 150,146" fill="#ED36DA"/>
+</svg>

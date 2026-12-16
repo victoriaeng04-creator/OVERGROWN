@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="t">
+  <title id="t">Cursor de tijeras</title>
+  <polygon points="4,6 14,4 17,15 15,16" fill="#F4F2EC" stroke="#161616" stroke-width="1.5"/>
+  <polygon points="22,2 24,4 18,16 16,15" fill="#F4F2EC" stroke="#161616" stroke-width="1.5"/>
+  <circle cx="21" cy="24" r="5" fill="none" stroke="#161616" stroke-width="3"/>
+  <circle cx="10" cy="25" r="5" fill="none" stroke="#161616" stroke-width="3"/>
+  <circle cx="17" cy="16" r="1.6" fill="#FF321C"/>
+</svg>

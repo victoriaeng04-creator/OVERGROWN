@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">OVERGROWN</title>
+  <rect width="64" height="64" fill="#F39DCE"/>
+  <polygon points="0,0 64,0 64,22 54,16 44,24 32,14 20,24 10,16 0,22" fill="#00865E"/>
+  <polygon points="14,34 28,32 26,40" fill="#161616"/>
+  <polygon points="36,32 50,34 38,40" fill="#161616"/>
+  <polygon points="32,38 40,52 28,54" fill="#FF321C"/>
+</svg>

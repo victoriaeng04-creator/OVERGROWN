@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" role="img" aria-labelledby="t">
+  <title id="t">Ciudad de edificios de colores</title>
+  <polygon points="26,250 150,232 146,520 20,520" fill="#F39DCE"/>
+  <rect x="49" y="292" width="22" height="46" fill="#161616"/>
+  <polygon points="166,110 300,92 296,520 160,520" fill="#FF321C"/>
+  <rect x="191" y="152" width="22" height="46" fill="#161616"/>
+  <rect x="247" y="152" width="22" height="46" fill="#161616"/>
+  <polygon points="321,300 430,282 426,520 315,520" fill="#F3F500"/>
+  <rect x="340" y="342" width="22" height="46" fill="#161616"/>
+  <polygon points="451,170 600,160 596,520 445,520" fill="#F39DCE"/>
+  <rect x="479" y="212" width="22" height="46" fill="#161616"/>
+  <rect x="541" y="212" width="22" height="46" fill="#161616"/>
+  <polygon points="621,330 720,302 716,520 615,520" fill="#ED36DA"/>
+  <rect x="638" y="372" width="22" height="46" fill="#161616"/>
+  <polygon points="736,140 880,122 876,520 730,520" fill="#FF321C"/>
+  <rect x="763" y="182" width="22" height="46" fill="#161616"/>
+  <rect x="823" y="182" width="22" height="46" fill="#161616"/>
+  <polygon points="901,262 1000,250 996,520 895,520" fill="#F3F500"/>
+  <rect x="918" y="304" width="22" height="46" fill="#161616"/>
+  <polygon points="1016,200 1160,188 1156,520 1010,520" fill="#F39DCE"/>
+  <rect x="1043" y="242" width="22" height="46" fill="#161616"/>
+  <rect x="1103" y="242" width="22" height="46" fill="#161616"/>
+  <polygon points="1181,120 1300,100 1296,520 1175,520" fill="#FF321C"/>
+  <rect x="1202" y="162" width="22" height="46" fill="#161616"/>
+  <polygon points="1321,282 1430,262 1426,520 1315,520" fill="#ED36DA"/>
+  <rect x="1340" y="324" width="22" height="46" fill="#161616"/>
+  <polygon points="1446,180 1580,168 1576,520 1440,520" fill="#F39DCE"/>
+  <rect x="1471" y="222" width="22" height="46" fill="#161616"/>
+  <rect x="1527" y="222" width="22" height="46" fill="#161616"/>
+</svg>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>OVERGROWN® | Peluquería de autor en Murcia</title>
+ <meta name="description" content="OVERGROWN, peluquería de concepto contemporáneo en Murcia. Una historia contada con el scroll: del espacio al corte.">
+ <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+ 
+ <!-- Tipografías -->
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+ 
+ <!-- CSS de Lenis y CSS propio -->
+ <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+ <link rel="stylesheet" href="css/styles.css">
+ 
+ <!-- Tailwind y sistema de diseño con @theme -->
+ <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+ <script>
+   
+   
+   
+   {
+     const tema = document.createElement('style');
+     tema.type = 'text/tailwindcss';
+     tema.textContent = `
+   @theme static {
+     /* Paleta de OVERGROWN */
+     --color-esmeralda: #00865E;
+     --color-esmeralda-osc: #00664A;
+     --color-bermellon: #FF321C;
+     --color-acido: #F3F500;
+     --color-magenta: #ED36DA;
+     --color-cobalto: #0047BB;
+     --color-chicle: #F39DCE;
+     /* Neutros */
+     --color-papel: #F4F2EC;
+     --color-tinta: #161616;
+     --color-noche: #0A1440;
+     /* Tipografías */
+     --font-titular: "Archivo Black", sans-serif;
+     --font-texto: "Space Grotesk", sans-serif;
+     /* Animación icono de carga de los modelos 3D */
+     --animate-girar: girar 1.2s linear infinite;
+     @keyframes girar { to { rotate: 360deg; } }
+   }
+ `;
+     document.head.append(tema);
+   }
+ </script>
+ 
+ <!-- model-viewer para los modelos 3D -->
+ <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+</head>
+ 
+ 
+<body>
+ <a class="saltar" href="#cita" data-ir="cita">Saltar a pedir cita</a>
+ 
+ <!-- ===== INTERFAZ (Vicky): menú, barra de recorrido e INFO ===== -->
+ <!-- ===== FIN INTERFAZ (Vicky) ===== -->
+ 
+ <main>
+   <!-- ===== PARTE DE VICKY: 01 Espacio, 02 El barrio y 03 Era pelo ===== -->
+   <!-- ===== FIN PARTE DE VICKY ===== -->
+ 
+   <!-- ===== PARTE DE SERGIO: 04 Revista y 05 Servicios ===== -->
+   <!-- ===== FIN PARTE DE SERGIO ===== -->
+ 
+   <!-- ===== PARTE DE SOFÍA: 06 Tu silla, 07 Pide hora y 08 De vuelta ===== -->
+   <!-- ===== FIN PARTE DE SOFÍA ===== -->
+ </main>
+ 
+ <!-- Librerías -->
+ <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+ <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+ <script src="js/main.js"></script>
+</body>
+</html>

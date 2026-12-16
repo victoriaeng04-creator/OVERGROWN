@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" role="img" aria-labelledby="t">
+  <title id="t">Tractor cortacésped rojo</title>
+  <polygon points="70,176 300,176 310,196 60,196" fill="#161616"/>
+  <polygon points="40,186 58,182 54,198" fill="#00865E"/>
+  <polygon points="18,170 34,166 30,182" fill="#00865E"/>
+  <polygon points="26,196 40,190 40,204" fill="#00865E"/>
+  <polygon points="120,92 250,96 330,128 338,170 110,172" fill="#FF321C"/>
+  <polygon points="250,96 330,128 322,134 246,108" fill="#F3F500"/>
+  <polygon points="290,70 300,70 302,112 288,112" fill="#161616"/>
+  <polygon points="140,52 178,50 176,96 128,98" fill="#161616"/>
+  <polygon points="124,92 200,90 204,104 120,106" fill="#161616"/>
+  <line x1="214" y1="98" x2="236" y2="56" stroke="#161616" stroke-width="7" stroke-linecap="round"/>
+  <line x1="222" y1="54" x2="254" y2="58" stroke="#161616" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="122" cy="170" r="50" fill="#161616"/>
+  <circle cx="122" cy="170" r="20" fill="#F3F500"/>
+  <circle cx="300" cy="186" r="30" fill="#161616"/>
+  <circle cx="300" cy="186" r="11" fill="#F3F500"/>
+</svg>
