@@ -97,6 +97,33 @@
   .barra-lateral i { position: absolute; left: 0; width: 9px; height: 2px; margin-top: -1px; background: currentColor; opacity: .55; }
   .barra-lateral b { position: absolute; top: 0; left: 3px; width: 4px; height: var(--avance, 0%); background: currentColor; }
 }
+
+/* ----- 01 · Espacio: portada y la Tierra en 3D ----- */
+@layer components {
+  .cielo { background: var(--color-noche) url(../img/escena/estrellas.svg) center / 900px auto; }
+
+  /* Portada: imagotipo y nombre a pantalla completa */
+  .portada { pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--color-papel); }
+  .portada .marca { display: flex; flex-direction: column; align-items: stretch; width: max-content; }
+  .portada .marca img { width: 100%; height: auto; }
+  .portada h1 { margin-top: 12px; font-family: var(--font-titular); font-size: min(10vw, 6.6vh); line-height: .9; }
+  .portada .etiqueta { margin-top: 24px; color: var(--color-acido); }
+
+  /* La Tierra (modelo 3D) y el palito con la etiqueta del estudio */
+  .tierra-caja { position: absolute; left: 50%; top: 47%; width: min(62vh, 82vw); aspect-ratio: 1; }
+  .tierra-caja model-viewer { width: 100%; height: 100%; --poster-color: transparent; background: none; }
+  .tierra-caja .carga { color: var(--color-acido); }
+  .marcador { position: absolute; left: 50%; top: 40%; width: 0; height: 0; pointer-events: none; }
+  .marcador .palo { position: absolute; left: -1px; bottom: 0; width: 3px; height: min(22vh, 180px); background: var(--color-papel); transform-origin: 50% 100%; }
+  .marcador .punto { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 3px solid var(--color-papel); border-radius: 50%; background: var(--color-bermellon); }
+  .marcador .cartel { position: absolute; left: -110px; bottom: min(22vh, 180px); width: 220px; padding: 14px 18px; border-radius: 6px; background: var(--color-papel);
+    transform: rotate(-3deg); transform-origin: 50% 100%; box-shadow: 3px 6px 0 rgb(22 22 22 / .28); }
+  .marcador .cartel strong { display: block; font-family: var(--font-titular); font-size: 16px; }
+  .marcador .cartel span { font-size: 12px; }
+  .aviso-giro { position: absolute; left: 0; right: 0; top: calc(47% + min(31vh, 41vw) + 6px); text-align: center; color: var(--color-acido); font-size: 10px; }
+  .texto-tierra { position: absolute; left: 0; right: 0; top: calc(47% + min(31vh, 41vw) + 32px); padding: 0 24px; text-align: center; color: var(--color-papel); font-size: 18px; }
+  .peg-llegados { position: absolute; right: 4%; top: 78%; scale: .8; }
+}
 /* ===== FIN PARTE DE VICKY ===== */
  
 /* ===== PARTE DE SERGIO: 04 Revista y 05 Servicios ===== */
