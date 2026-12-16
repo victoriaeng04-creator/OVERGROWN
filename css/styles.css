@@ -51,7 +51,38 @@
 }
  
 /* ===== PARTE DE VICKY: interfaz (menú, INFO y barra), 01 Espacio, 02 El barrio y 03 Era pelo ===== */
- 
+/* ----- Interfaz: logo, menú de escritorio, menú móvil y tarjeta INFO ----- */
+@layer components {
+  .ui .logo { position: absolute; left: 24px; top: 20px; scale: .74; transform-origin: 0 0; }
+  .ui .logo span { display: flex; align-items: center; gap: 10px; width: 100%; padding-left: 14px; font-size: 22px; color: var(--color-tinta); }
+  .ui .logo img { width: 64px; height: 61px; }
+
+  .nav-escritorio .peg { position: absolute; }
+
+  .boton-menu { position: absolute; right: 14px; top: 10px; }
+  .capa-menu { position: fixed; inset: 0; z-index: 60; display: none; overflow: auto; background: var(--color-esmeralda); }
+  .capa-menu.abierta { display: block; }
+  .capa-menu .cerrar { position: absolute; right: 14px; top: 10px; z-index: 2; }
+  .capa-menu .pegs { position: relative; height: 640px; max-width: 1000px; margin: 0 auto; }
+  .capa-menu .pegs .peg { position: absolute; }
+  .capa-menu .datos { display: grid; gap: 14px; margin: 0 24px; padding: 16px 0 40px; border-top: 2px solid var(--color-papel); color: var(--color-papel); font-size: 15px; line-height: 1.45; }
+
+  /* El tamaño del botón MENÚ va en una variable del atributo style, por eso aquí hace falta !important */
+  @media (min-width: 768px) {
+    .boton-menu { --w: 108px !important; --h: 108px !important; font-size: 17px !important; }
+  }
+}
+@layer components {
+  dialog.info { margin: auto; width: calc(100% - 48px); max-width: 560px; padding: 0; border: 0; background: none; }
+  dialog.info::backdrop { background: rgb(10 20 64 / .55); }
+  .tarjeta-info { padding: 28px; border: 8px solid var(--color-papel); border-radius: 18px; outline: 3px solid var(--color-esmeralda);
+    background: var(--color-papel); line-height: 1.5; transform: rotate(-1.5deg); box-shadow: 6px 10px 0 rgb(22 22 22 / .3); }
+  .tarjeta-info h2 { margin-bottom: 14px; font-size: 40px; }
+  .tarjeta-info dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0 0 16px; }
+  .tarjeta-info dt { font-weight: 700; }
+  .tarjeta-info dd { margin: 0; }
+  .tarjeta-info form { margin-top: 16px; }
+}
 /* ===== FIN PARTE DE VICKY ===== */
  
 /* ===== PARTE DE SERGIO: 04 Revista y 05 Servicios ===== */

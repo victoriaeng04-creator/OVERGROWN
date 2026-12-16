@@ -36,7 +36,35 @@ OG.$$('model-viewer').forEach((mv) => {
 });
  
 /* ===== PARTE DE VICKY: 01 Espacio, 02 El barrio y 03 Era pelo ===== */
- 
+const capa = OG.$('#capa-menu');
+const botonMenu = OG.$('.boton-menu');
+
+function abrirMenu() {
+  capa.classList.add('abierta');
+  botonMenu.setAttribute('aria-expanded', 'true');
+  OG.lenis.stop();
+  if (!OG.reducido) {
+    gsap.from(OG.$$('.pegs .peg', capa), { y: -innerHeight, rotation: () => gsap.utils.random(-40, 40), duration: 0.9, ease: 'bounce.out', stagger: 0.07 });
+  }
+  OG.$('.cerrar', capa).focus();
+}
+function cerrarMenu() {
+  if (!capa.classList.contains('abierta')) return;
+  capa.classList.remove('abierta');
+  botonMenu.setAttribute('aria-expanded', 'false');
+  OG.lenis.start();
+  botonMenu.focus();
+}
+botonMenu.addEventListener('click', abrirMenu);
+OG.$('.cerrar', capa).addEventListener('click', cerrarMenu);
+OG.$$('[data-ir]', capa).forEach((a) => a.addEventListener('click', cerrarMenu));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarMenu(); });
+
+/*  INFO: créditos y contacto (escritorio)  */
+const info = OG.$('dialog.info');
+OG.$('[data-info]').addEventListener('click', () => info.showModal());
+info.addEventListener('click', (e) => { if (e.target === info) info.close(); });
+
 /* ===== FIN PARTE DE VICKY ===== */
  
  
