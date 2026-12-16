@@ -94,6 +94,47 @@ OG.alBloqueo = () => {
   tierra.cameraOrbit = '0deg 60deg 105%';
   if (tierra.jumpCameraToGoal) tierra.jumpCameraToGoal();
 };
+/* ----- 02 · El barrio: zoom a la Tierra, nubes, la ciudad y el tractor que corta el césped ----- */
+const tlv = OG.tlViaje;
+
+gsap.set('#viaje .ciudad', { autoAlpha: 0 });
+gsap.set('#viaje .edificios', { xPercent: -50 });
+
+tlv
+  .addLabel('zoom', 3.9)
+  .to(['#viaje .marcador', '#viaje .aviso-giro', '#viaje .texto-tierra', '#viaje .peg-llegados'], { autoAlpha: 0, duration: 0.25 }, 'zoom')
+
+  .to('#viaje .tierra-caja', { scale: 16, duration: 1.2, ease: 'power3.in' }, 'zoom')
+  .to('#viaje .tierra-caja', { filter: 'blur(14px)', duration: 0.6, ease: 'power2.in' }, 4.3)
+  .to('#viaje .tierra-caja', { autoAlpha: 0, duration: 0.35 }, 4.65);
+tlv
+  .fromTo('#viaje .n1', { xPercent: -10, yPercent: 60, scale: 0.6, autoAlpha: 0 }, { xPercent: -90, yPercent: -40, scale: 2.6, autoAlpha: 1, duration: 1.1 }, 4.4)
+  .fromTo('#viaje .n2', { left: '40%', top: '50%', scale: 0.6, autoAlpha: 0 }, { xPercent: 90, yPercent: -60, scale: 2.8, autoAlpha: 1, duration: 1.1 }, 4.5)
+
+  .to('#viaje .ciudad', { autoAlpha: 1, duration: 0.5 }, 4.9)
+  .from('#viaje .edificios', { y: 120, duration: 0.8, ease: 'power2.out' }, 4.9)
+  .set(['#viaje .tierra-caja', '#viaje .cielo'], { autoAlpha: 0 }, 5.4)
+  .addLabel('barrio', 5.4);
+
+OG.tramo(2, '02 / 08 — El barrio', '#F4F2EC', () => OG.scrollDe(tlv.labels.barrio));
+
+const tractor = OG.$('#viaje .tractor');
+const cespedAlto = OG.$('#viaje .cesped.alto');
+
+function cortaCesped() {
+  const borde = gsap.getProperty(tractor, 'x') + tractor.offsetWidth * 0.5;
+  cespedAlto.style.setProperty('--corte', `${gsap.utils.clamp(0, 100, (borde / innerWidth) * 100)}%`);
+}
+
+tlv
+  .fromTo(tractor, { x: () => -innerWidth * 0.25 }, { x: () => innerWidth * 1.1, duration: 2, onUpdate: cortaCesped }, 5.6);
+
+// El titular entra con toggleActions: se lanza al llegar al segundo 5,8 de la escena y se deshace al volver atrás.
+// No va con scrub: dura sus 0,6 s aunque la rueda se pare.
+gsap.from('#viaje .ciudad .titulo', {
+  y: 80, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.6)',
+  scrollTrigger: { trigger: '#viaje', start: () => OG.scrollDe(5.8), toggleActions: 'play none none reverse' },
+});
 /* ===== FIN PARTE DE VICKY ===== */
  
  

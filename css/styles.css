@@ -124,6 +124,22 @@
   .texto-tierra { position: absolute; left: 0; right: 0; top: calc(47% + min(31vh, 41vw) + 32px); padding: 0 24px; text-align: center; color: var(--color-papel); font-size: 18px; }
   .peg-llegados { position: absolute; right: 4%; top: 78%; scale: .8; }
 }
+/* ----- 02 · El barrio: nubes, ciudad y el tractor que corta el césped ----- */
+@layer components {
+  .nube { position: absolute; width: 60vw; opacity: 0; }
+
+  .ciudad { background: var(--color-cobalto); }
+  .ciudad .sol { position: absolute; right: 12%; top: 16%; width: clamp(100px, 15vw, 210px); }
+  .ciudad .edificios { position: absolute; left: 50%; bottom: 33%; width: auto; max-width: none; height: 40vh; }
+  .ciudad .suelo { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: var(--color-esmeralda); }
+}
+
+@layer components {
+  .cesped { position: absolute; left: 0; right: 0; bottom: 100%; height: clamp(70px, 13vh, 118px); background: url(../img/escena/cesped-corto.svg) repeat-x left bottom / auto 100%; }
+  .cesped.alto { background-image: url(../img/escena/cesped-alto.svg); clip-path: inset(0 0 0 var(--corte, 0%)); }
+  .tractor { position: absolute; left: 0; bottom: calc(100% - 26px); width: clamp(170px, 18vw, 260px); }
+  .ciudad .titulo { position: absolute; left: 5vw; bottom: 9vh; color: var(--color-acido); font-size: clamp(60px, 9vw, 130px); }
+}
 /* ===== FIN PARTE DE VICKY ===== */
  
 /* ===== PARTE DE SERGIO: 04 Revista y 05 Servicios ===== */
