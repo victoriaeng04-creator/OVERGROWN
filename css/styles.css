@@ -71,6 +71,14 @@
  .indice { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; margin-top: auto; font-size: clamp(8px, .8vw, 11px); font-weight: 600; }
   .indice span { display: flex; align-items: baseline; gap: 6px; }
   .indice em { flex: 1; border-bottom: 1px dotted var(--color-tinta); }
+  .corte { flex: 1; display: grid; grid-template-columns: 1fr; gap: 6px; align-items: center; min-height: 0; border-bottom: 1px solid rgb(22 22 22 / .2); }
+  .corte .foto { width: 46%; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; }
+  .corte .foto img { width: 100%; height: 100%; object-fit: cover; }
+  .corte .num { font-size: 11px; font-weight: 600; }
+  .corte h3 { margin: 2px 0 6px; font-family: var(--font-titular); font-size: clamp(16px, 2vw, 30px); line-height: .95; }
+  .corte p { font-size: clamp(10px, 1vw, 13px); line-height: 1.35; }
+  .corte .mant { margin-top: 8px; font-size: 9px; font-weight: 600; letter-spacing: .08em; }
+  .pie-revista { position: absolute; left: 0; right: 0; bottom: 50px; text-align: center; }
 
 }
 /* ===== FIN PARTE DE SERGIO ===== */
