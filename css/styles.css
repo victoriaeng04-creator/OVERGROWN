@@ -56,7 +56,12 @@
  
 /* ===== PARTE DE SERGIO: 04 Revista y 05 Servicios ===== */
 /* ----- 04 · DIseño revista: diseño de las páginas que pasan ----- */
+@layer components {
+  #revista .pantalla { background: var(--color-acido); perspective: 2400px; }
+  .reticula { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .reticula line { stroke: rgb(22 22 22 / .12); stroke-width: 1; }
 
+}
 /* ===== FIN PARTE DE SERGIO ===== */
  
 /* ===== PARTE DE SOFÍA: 06 Tu silla, 07 Pide hora y 08 De vuelta ===== */
