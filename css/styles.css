@@ -60,6 +60,7 @@
   #revista .pantalla { background: var(--color-acido); perspective: 2400px; }
   .reticula { position: absolute; inset: 0; width: 100%; height: 100%; }
   .reticula line { stroke: rgb(22 22 22 / .12); stroke-width: 1; }
+.libro { position: absolute; left: 50%; top: 50%; width: 172vw; aspect-ratio: 1100 / 840; transform-style: preserve-3d; }
 
 }
 /* ===== FIN PARTE DE SERGIO ===== */
