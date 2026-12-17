@@ -83,7 +83,7 @@
   .corte p { font-size: clamp(10px, 1vw, 13px); line-height: 1.35; }
   .corte .mant { margin-top: 8px; font-size: 9px; font-weight: 600; letter-spacing: .08em; }
   .pie-revista { position: absolute; left: 0; right: 0; bottom: 50px; text-align: center; }
-
+  .pegs-revista .peg { position: absolute; }
 }
 /* ===== FIN PARTE DE SERGIO ===== */
  
