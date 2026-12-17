@@ -65,6 +65,10 @@
     padding: clamp(14px, 2.2vw, 28px); overflow: hidden; background: #FCFBF7; }
  .libro .izq { left: 0; background: #FCFBF7 linear-gradient(to left, rgb(22 22 22 / .14), transparent 8%); box-shadow: 0 20px 40px rgb(22 22 22 / .18); }
   .libro .der { right: 0; background: #FCFBF7 linear-gradient(to right, rgb(22 22 22 / .14), transparent 8%); box-shadow: 0 20px 40px rgb(22 22 22 / .18); }
+    .hoja { position: absolute; right: 0; top: 0; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; }
+  .hoja .cara { left: 0; width: 100%; backface-visibility: hidden; }
+  .hoja .frente { background: #FCFBF7 linear-gradient(to right, rgb(22 22 22 / .14), transparent 8%); }
+  .hoja .dorso { transform: rotateY(180deg); background: #FCFBF7 linear-gradient(to left, rgb(22 22 22 / .14), transparent 8%); }
  .cab-pag { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--color-tinta); font-size: 10px; font-weight: 600; letter-spacing: .1em; }
   .portadilla h2 { margin-top: 6px; font-size: clamp(36px, 6vw, 88px); }
   .portadilla p { max-width: 34ch; margin-top: 10px; font-size: clamp(11px, 1.2vw, 14px); line-height: 1.4; }
