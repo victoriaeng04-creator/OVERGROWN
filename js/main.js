@@ -41,7 +41,24 @@ OG.$$('model-viewer').forEach((mv) => {
  
  
 /* ===== PARTE DE SERGIO: 04 Revista y 05 Servicios ===== */
- 
+
+
+gsap.set('.libro', { xPercent: -50, yPercent: -50 });
+const anchoPagina = () => OG.$('.libro').offsetwidth / 2;
+const enMovil = (lado) => () => (OG.movil() ? (lado * anchoPagina()) / 2 : 0); 
+
+const tlRevista = gsap.timeline({ defaults: { ease: 'none' } })
+ .fromTo('#revista .pantalla', { backgroundColor: '#F4F2EC' }, { backgroundColor: '#F3F500', duration: 0.6 }, 0)
+  .from('.libro', { scale: 0.6, autoAlpha: 0, duration: 0.8, ease: 'power2.out' }, 0)
+ .fromTo('.libro', { x: enMovil(-1) }, { x: enMovil(1), duration: 1.2, ease: 'power1.inOut' }, 0.9)
+  .to('.hoja', { rotacionY: -180, duration: 1.2, ease: 'power1.inOut' }, 0.9)
+   .fromTo('.hoja .frente', { boxShadow: '0 0 0 rgb(22 22 22 / 0)' }, { boxShadow: '-40px 20px 50px rgb(22 22 22 / .35)', duration: 0.6, yoyo: true, repeat: 1 }, 0.9)
+  .to('.libro', { x: enMovil(-1), duration: 0.8, ease: 'power1.inOut' }, 2.4)
+  .to({}, { duration: 0.4 });
+const pliego = OG.$('.pliego');
+tlRevista.eventCallback('onUpdate', () => { pliego.textContent = tlRevista.time() > 1.5 ? 'PLIEGO 2 / 2' : 'PLIEGO 1 / 2'; });
+const stRevista = ScrollTrigger.create({ trigger: '#revista', start: 'top top', end: '+=320%', pin: true, scrub: OG.scrub(), animation: tlRevista, invalidateOnRefresh: true });
+OG.tramo(4, '04 / 08 — Revista', '#161616', () => stRevista.start - innerHeight * 0.3);
 /* ===== FIN PARTE DE SERGIO ===== */
  
  
