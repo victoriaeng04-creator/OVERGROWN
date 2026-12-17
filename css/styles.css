@@ -68,6 +68,9 @@
  .cab-pag { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--color-tinta); font-size: 10px; font-weight: 600; letter-spacing: .1em; }
   .portadilla h2 { margin-top: 6px; font-size: clamp(36px, 6vw, 88px); }
   .portadilla p { max-width: 34ch; margin-top: 10px; font-size: clamp(11px, 1.2vw, 14px); line-height: 1.4; }
+ .indice { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; margin-top: auto; font-size: clamp(8px, .8vw, 11px); font-weight: 600; }
+  .indice span { display: flex; align-items: baseline; gap: 6px; }
+  .indice em { flex: 1; border-bottom: 1px dotted var(--color-tinta); }
 
 }
 /* ===== FIN PARTE DE SERGIO ===== */
