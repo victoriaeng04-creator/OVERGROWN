@@ -58,6 +58,10 @@ const tlRevista = gsap.timeline({ defaults: { ease: 'none' } })
   .to('.libro', { x: enMovil(-1), duration: 0.8, ease: 'power1.inOut' }, 2.4)
   .to({}, { duration: 0.4 });
 
+if (OG.escritorio && !OG.reducido) {
+  OG.$$('.reticula line').forEach((l) => { l.style.strokeDasharray = 3000; l.style.strokeDashoffset = 3000; });
+  tlRevista.to('.reticula line', { strokeDashoffset: 0, duration: 0.8, stagger: 0.03 }, 0.2);
+}
 
 const pliego = OG.$('.pliego');
 tlRevista.eventCallback('onUpdate', () => { pliego.textContent = tlRevista.time() > 1.5 ? 'PLIEGO 2 / 2' : 'PLIEGO 1 / 2'; });
