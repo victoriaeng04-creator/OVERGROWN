@@ -63,6 +63,8 @@
 .libro { position: absolute; left: 50%; top: 50%; width: 172vw; aspect-ratio: 1100 / 840; transform-style: preserve-3d; }
  .libro .pagina, .hoja .cara { position: absolute; top: 0; width: 50%; height: 100%; display: flex; flex-direction: column; gap: 10px;
     padding: clamp(14px, 2.2vw, 28px); overflow: hidden; background: #FCFBF7; }
+ .libro .izq { left: 0; background: #FCFBF7 linear-gradient(to left, rgb(22 22 22 / .14), transparent 8%); box-shadow: 0 20px 40px rgb(22 22 22 / .18); }
+  .libro .der { right: 0; background: #FCFBF7 linear-gradient(to right, rgb(22 22 22 / .14), transparent 8%); box-shadow: 0 20px 40px rgb(22 22 22 / .18); }
 
 }
 /* ===== FIN PARTE DE SERGIO ===== */
