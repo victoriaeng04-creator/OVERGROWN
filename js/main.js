@@ -47,23 +47,26 @@ OG.$$('model-viewer').forEach((mv) => {
  
 /* ===== PARTE DE SOFÍA: 06 Tu silla, 07 Pide hora y 08 De vuelta ===== */
 
-@layer components {
-  #silla .pantalla { background: var(--color-magenta); }
-  .silla-caja { position: absolute; left: 12vw; top: 24%; width: 76vw; height: 40vh; }
-  .silla-caja model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
-  .silla-texto { position: absolute; left: 18px; right: 18px; top: 104px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-  .silla-texto h2 { margin-bottom: 6px; font-size: 56px; }
-  .silla-texto h2 em { font-style: normal; color: var(--color-acido); }
-  .silla-texto .frase { display: none; }
-  .silla-texto .frase.movil { display: inline-flex; }
-  .silla-texto .frase.movil:first-of-type { margin-top: 44vh; }
-  .silla-texto .boton { margin-top: 8px; padding: 14px 22px; border-radius: 999px; background: var(--color-tinta); color: var(--color-papel);
-    font-family: var(--font-titular); font-size: 13px; letter-spacing: .04em; text-decoration: none; transition: background-color .2s, color .2s; }
-  .silla-texto .boton:hover, .silla-texto .boton:focus-visible { background: var(--color-acido); color: var(--color-tinta); }
-  .pista-giro { position: absolute; left: 0; width: 100%; top: 66vh; text-align: center; font-size: 10px; }
-  .velo-rojo { position: absolute; inset: 0; background: var(--color-bermellon); opacity: 0; pointer-events: none; }
-
-}
+   const silla = OG.$('#silla3d');
+   const cam = { theta: -35, phi: 72, radio: 105, fov: 30, y: 0.85 };
+   const aplicaCam = () => {
+     silla.cameraOrbit = `${cam.theta}deg ${cam.phi}deg ${cam.radio}%`;
+     silla.fieldOfView = `${cam.fov}deg`;
+     silla.cameraTarget = `0m ${cam.y}m 0m`;
+   };
+   silla.interpolationDecay = 30;
+   gsap.set('.silla-caja', { yPercent: () => (OG.movil() ? 0 : -50) });
+   
+   const tlSilla = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: aplicaCam })
+     // zoom a la silla hasta que ocupa media pantalla, girando con el scroll
+     .from('.silla-caja', { scale: 0.55, duration: 1, ease: 'power2.out' }, 0)
+     .to(cam, { theta: 325, duration: 2.2 }, 0)
+     .from('.silla-texto h2', { y: 60, autoAlpha: 0, duration: 0.4 }, 0.1)
+     // las frases son pegatinas que caen una a una
+     .from('.silla-texto .frase', { y: -innerHeight * 0.6, rotation: () => gsap.utils.random(-30, 30), autoAlpha: 0, duration: 0.5, ease: 'bounce.out', stagger: 0.3 }, 0.4)
+     .from('.silla-texto .boton', { autoAlpha: 0, duration: 0.3 }, 1.8);
+   const stSilla = ScrollTrigger.create({ trigger: '#silla', start: 'top top', end: '+=420%', pin: true, scrub: OG.scrub(), animation: tlSilla, invalidateOnRefresh: true });
+   OG.tramo(6, '06 / 08 — Tu silla', '#161616', () => stSilla.start);
 /* ===== FIN PARTE DE SOFÍA ===== */
  
 /* ===== INTERFAZ (Vicky): menú, INFO y barra de recorrido ===== */
