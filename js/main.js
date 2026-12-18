@@ -151,6 +151,21 @@ OG.tlCabeza
   .to('.pupila', { attr: { transform: 'translate(-14 34)' }, duration: 0.9, ease: 'power2.inOut' }, 0.1);
 
 OG.tramo(3, '03 / 08 — Era pelo', '#161616', () => OG.stCabeza.start);
+
+/*  03  La revista se levanta en las manos de la cara y el zoom entra en el papel. */
+// la parte de abajo de la revista queda fuera de la pantalla
+gsap.set('.revista-cara', { xPercent: -50, yPercent: 24 });
+OG.tlCabeza.to('.revista-cara', { yPercent: 4, rotation: -1, duration: 0.5, ease: 'power2.out' }, 1.0);
+OG.tlCabeza
+  .addLabel('zoom', 1.6)
+  .to('.lienzo', {
+    scale: 7, duration: 1.2, ease: 'power3.in',
+    transformOrigin: () => {
+      const r = OG.$('.revista-cara').getBoundingClientRect();
+      return `${innerWidth / 2 - r.width * 0.2}px ${innerHeight * 1.5 - r.height * 0.45}px`;
+    },
+  }, 'zoom')
+  .to('.papel-zoom', { opacity: 1, duration: 0.3 }, 2.5);
 /* ===== FIN PARTE DE VICKY ===== */
  
  

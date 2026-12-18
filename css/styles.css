@@ -156,7 +156,7 @@
   .nariz { position: absolute; left: 50%; top: 82vh; width: clamp(70px, 7vw, 110px); translate: -50% 0; }
 }
 
-/*  03 · La revista en las manos de la cara y el zoom al papel  */
+/*  03  La revista en las manos de la cara y el zoom al papel  */
 @layer components {
   .revista-cara { position: absolute; left: 50%; bottom: 0; width: 122vw; height: auto; }
 }
