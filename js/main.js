@@ -67,6 +67,9 @@ const pliego = OG.$('.pliego');
 tlRevista.eventCallback('onUpdate', () => { pliego.textContent = tlRevista.time() > 1.5 ? 'PLIEGO 2 / 2' : 'PLIEGO 1 / 2'; });
 const stRevista = ScrollTrigger.create({ trigger: '#revista', start: 'top top', end: '+=320%', pin: true, scrub: OG.scrub(), animation: tlRevista, invalidateOnRefresh: true });
 OG.tramo(4, '04 / 08 — Revista', '#161616', () => stRevista.start - innerHeight * 0.3);
+
+/* ----- parte 5 tarjetas de servicios    ----- */
+
 /* ===== FIN PARTE DE SERGIO ===== */
  
  
