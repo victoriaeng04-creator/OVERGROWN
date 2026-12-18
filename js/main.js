@@ -145,7 +145,7 @@ OG.stCabeza = ScrollTrigger.create({
 OG.tlCabeza
   // el titular se va hacia arriba
   .to('.pelo-texto', { autoAlpha: 0, y: -40, duration: 0.5 }, 0.3)
-  // 0 → 1 · el lienzo sube media pantalla: la cara la llena y ya no se ve pelo
+  // 0 → 1 el lienzo sube media pantalla: la cara la llena y ya no se ve pelo
   .to('.lienzo', { y: () => -innerHeight * 0.5, duration: 1, ease: 'power1.inOut' }, 0)
   // los ojos pasan de mirar el pelo (arriba) a mirar la revista (abajo)
   .to('.pupila', { attr: { transform: 'translate(-14 34)' }, duration: 0.9, ease: 'power2.inOut' }, 0.1);
