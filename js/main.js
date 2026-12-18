@@ -46,7 +46,24 @@ OG.$$('model-viewer').forEach((mv) => {
  
  
 /* ===== PARTE DE SOFÍA: 06 Tu silla, 07 Pide hora y 08 De vuelta ===== */
- 
+
+@layer components {
+  #silla .pantalla { background: var(--color-magenta); }
+  .silla-caja { position: absolute; left: 12vw; top: 24%; width: 76vw; height: 40vh; }
+  .silla-caja model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+  .silla-texto { position: absolute; left: 18px; right: 18px; top: 104px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .silla-texto h2 { margin-bottom: 6px; font-size: 56px; }
+  .silla-texto h2 em { font-style: normal; color: var(--color-acido); }
+  .silla-texto .frase { display: none; }
+  .silla-texto .frase.movil { display: inline-flex; }
+  .silla-texto .frase.movil:first-of-type { margin-top: 44vh; }
+  .silla-texto .boton { margin-top: 8px; padding: 14px 22px; border-radius: 999px; background: var(--color-tinta); color: var(--color-papel);
+    font-family: var(--font-titular); font-size: 13px; letter-spacing: .04em; text-decoration: none; transition: background-color .2s, color .2s; }
+  .silla-texto .boton:hover, .silla-texto .boton:focus-visible { background: var(--color-acido); color: var(--color-tinta); }
+  .pista-giro { position: absolute; left: 0; width: 100%; top: 66vh; text-align: center; font-size: 10px; }
+  .velo-rojo { position: absolute; inset: 0; background: var(--color-bermellon); opacity: 0; pointer-events: none; }
+
+}
 /* ===== FIN PARTE DE SOFÍA ===== */
  
 /* ===== INTERFAZ (Vicky): menú, INFO y barra de recorrido ===== */
