@@ -69,7 +69,22 @@ const stRevista = ScrollTrigger.create({ trigger: '#revista', start: 'top top', 
 OG.tramo(4, '04 / 08 — Revista', '#161616', () => stRevista.start - innerHeight * 0.3);
 
 /* ----- parte 5 tarjetas de servicios    ----- */
+const pistaH = OG.$('.pista-h');
+const recorrido = () => pistaH.scrollWidth - innerWidth;
 
+const tlServ = gsap.timeline({ defaults: { ease: 'none' } })
+  .to(pistaH, { x: () => -recorrido(), duration: 1 }, 0)
+  .to('.avance-serv b', { scaleX: 1, duration: 1 }, 0);
+const stServ = ScrollTrigger.create({
+  trigger: '#servicios', start: 'top top', end: () => '+=' + recorrido() * 1.8,
+  pin: true, scrub: OG.scrub(), animation: tlServ, invalidateOnRefresh: true,
+});
+const movH = tlServ.getChildren()[0];
+OG.$$('.tarjeta .icono').forEach((icono) => gsap.from(icono, {
+  rotation: -120, scale: 0.3, duration: 0.7, ease: 'back.out(1.6)',
+  scrollTrigger: { trigger: icono, containerAnimation: movH, start: 'left 85%', toggleActions: 'play none none reverse' },
+}));
+OG.tramo(5, '05 / 08 — Servicios', '#F4F2EC', () => stServ.start - innerHeight * 0.5);
 /* ===== FIN PARTE DE SERGIO ===== */
  
  
