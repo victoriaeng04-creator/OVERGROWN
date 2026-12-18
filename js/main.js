@@ -36,7 +36,136 @@ OG.$$('model-viewer').forEach((mv) => {
 });
  
 /* ===== PARTE DE VICKY: 01 Espacio, 02 El barrio y 03 Era pelo ===== */
- 
+/* ----- 01 · Espacio: la portada se va, la Tierra gira sola hasta Murcia y el giro se bloquea.
+   #viaje es una sola escena fijada (pin + scrub) con el timeline OG.tlViaje; el 02 sigue en el mismo timeline. ----- */
+OG.tlViaje = gsap.timeline({ defaults: { ease: 'none' } });
+OG.stViaje = ScrollTrigger.create({
+  trigger: '#viaje', start: 'top top', end: '+=650%',
+  pin: true, scrub: OG.scrub(), animation: OG.tlViaje, invalidateOnRefresh: true,
+});
+
+OG.scrollDe = (t) => OG.stViaje.start + (OG.stViaje.end - OG.stViaje.start) * (t / Math.max(OG.tlViaje.duration(), 0.001));
+
+const tierra = OG.$('#tierra');
+const tl = OG.tlViaje;
+let thetaInicio = -120;
+const giro = { k: 0 };
+
+gsap.set('#viaje .tierra-caja', { xPercent: -50, yPercent: -50, scale: 0.5, autoAlpha: 0 });
+gsap.set('#viaje .palo', { scaleY: 0 });
+gsap.set(['#viaje .cartel', '#viaje .aviso-giro', '#viaje .texto-tierra'], { autoAlpha: 0 });
+gsap.set('#viaje .peg-llegados', { scale: 0 });
+
+tl
+
+  .to('#viaje .portada', { filter: 'blur(18px)', autoAlpha: 0, scale: 1.08, duration: 1 }, 0)
+  .to('#viaje .tierra-caja', { scale: 1, autoAlpha: 1, duration: 1, ease: 'power2.out' }, 0.3)
+
+  .addLabel('girar', 1.3)
+  .to(giro, {
+    k: 1, duration: 1, ease: 'power2.inOut',
+    onUpdate: () => { if (giro.k > 0) tierra.cameraOrbit = `${OG.mezcla(thetaInicio, 0, giro.k)}deg 60deg 105%`; },
+  }, 'girar')
+
+  .to('#viaje .palo', { scaleY: 1, duration: 0.5, ease: 'power3.out' }, 1.9)
+  .to('#viaje .cartel', { autoAlpha: 1, duration: 0.4 }, 2.3)
+  .from('#viaje .cartel', { scale: 0.6, rotation: -14, duration: 0.4, ease: 'back.out(2)' }, 2.3)
+  .to(['#viaje .aviso-giro', '#viaje .texto-tierra'], { autoAlpha: 1, duration: 0.4 }, 2.4)
+  .to('#viaje .peg-llegados', { scale: 1, duration: 0.4, ease: 'back.out(2)' }, 2.5)
+
+  .addLabel('bloqueo', 2.9)
+  .to({}, { duration: 1 }, 'bloqueo');
+
+OG.tramo(1, '01 / 08 — Espacio', '#F4F2EC', () => 0);
+
+
+tl.eventCallback('onUpdate', () => {
+  const libre = tl.time() < tl.labels.girar;
+  tierra.toggleAttribute('camera-controls', libre);
+
+  if (libre && tierra.getCameraOrbit) thetaInicio = (tierra.getCameraOrbit().theta * 180) / Math.PI;
+});
+
+
+OG.puntoBloqueo = () => OG.scrollDe(tl.labels.bloqueo + 0.5);
+OG.alBloqueo = () => {
+  const suavizado = OG.stViaje.getTween();
+  if (suavizado) suavizado.progress(1);
+  tierra.cameraOrbit = '0deg 60deg 105%';
+  if (tierra.jumpCameraToGoal) tierra.jumpCameraToGoal();
+};
+/* ----- 02 · El barrio: zoom a la Tierra, nubes, la ciudad y el tractor que corta el césped ----- */
+const tlv = OG.tlViaje;
+
+gsap.set('#viaje .ciudad', { autoAlpha: 0 });
+gsap.set('#viaje .edificios', { xPercent: -50 });
+
+tlv
+  .addLabel('zoom', 3.9)
+  .to(['#viaje .marcador', '#viaje .aviso-giro', '#viaje .texto-tierra', '#viaje .peg-llegados'], { autoAlpha: 0, duration: 0.25 }, 'zoom')
+
+  .to('#viaje .tierra-caja', { scale: 16, duration: 1.2, ease: 'power3.in' }, 'zoom')
+  .to('#viaje .tierra-caja', { filter: 'blur(14px)', duration: 0.6, ease: 'power2.in' }, 4.3)
+  .to('#viaje .tierra-caja', { autoAlpha: 0, duration: 0.35 }, 4.65);
+tlv
+  .fromTo('#viaje .n1', { xPercent: -10, yPercent: 60, scale: 0.6, autoAlpha: 0 }, { xPercent: -90, yPercent: -40, scale: 2.6, autoAlpha: 1, duration: 1.1 }, 4.4)
+  .fromTo('#viaje .n2', { left: '40%', top: '50%', scale: 0.6, autoAlpha: 0 }, { xPercent: 90, yPercent: -60, scale: 2.8, autoAlpha: 1, duration: 1.1 }, 4.5)
+
+  .to('#viaje .ciudad', { autoAlpha: 1, duration: 0.5 }, 4.9)
+  .from('#viaje .edificios', { y: 120, duration: 0.8, ease: 'power2.out' }, 4.9)
+  .set(['#viaje .tierra-caja', '#viaje .cielo'], { autoAlpha: 0 }, 5.4)
+  .addLabel('barrio', 5.4);
+
+OG.tramo(2, '02 / 08 — El barrio', '#F4F2EC', () => OG.scrollDe(tlv.labels.barrio));
+
+const tractor = OG.$('#viaje .tractor');
+const cespedAlto = OG.$('#viaje .cesped.alto');
+
+function cortaCesped() {
+  const borde = gsap.getProperty(tractor, 'x') + tractor.offsetWidth * 0.5;
+  cespedAlto.style.setProperty('--corte', `${gsap.utils.clamp(0, 100, (borde / innerWidth) * 100)}%`);
+}
+
+tlv
+  .fromTo(tractor, { x: () => -innerWidth * 0.25 }, { x: () => innerWidth * 1.1, duration: 2, onUpdate: cortaCesped }, 5.6);
+
+// El titular entra con toggleActions: se lanza al llegar al segundo 5,8 de la escena y se deshace al volver atrás.
+// No va con scrub: dura sus 0,6 s aunque la rueda se pare.
+gsap.from('#viaje .ciudad .titulo', {
+  y: 80, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.6)',
+  scrollTrigger: { trigger: '#viaje', start: () => OG.scrollDe(5.8), toggleActions: 'play none none reverse' },
+});
+
+OG.tlCabeza = gsap.timeline({ defaults: { ease: 'none' } });
+OG.stCabeza = ScrollTrigger.create({
+  trigger: '#cabeza', start: 'top top', end: '+=320%',
+  pin: true, scrub: OG.scrub(), animation: OG.tlCabeza, invalidateOnRefresh: true,
+});
+
+OG.tlCabeza
+  // el titular se va hacia arriba
+  .to('.pelo-texto', { autoAlpha: 0, y: -40, duration: 0.5 }, 0.3)
+  // 0 → 1 el lienzo sube media pantalla: la cara la llena y ya no se ve pelo
+  .to('.lienzo', { y: () => -innerHeight * 0.5, duration: 1, ease: 'power1.inOut' }, 0)
+  // los ojos pasan de mirar el pelo (arriba) a mirar la revista (abajo)
+  .to('.pupila', { attr: { transform: 'translate(-14 34)' }, duration: 0.9, ease: 'power2.inOut' }, 0.1);
+
+OG.tramo(3, '03 / 08 — Era pelo', '#161616', () => OG.stCabeza.start);
+
+/*  03  La revista se levanta en las manos de la cara y el zoom entra en el papel. */
+// la parte de abajo de la revista queda fuera de la pantalla
+gsap.set('.revista-cara', { xPercent: -50, yPercent: 24 });
+OG.tlCabeza.to('.revista-cara', { yPercent: 4, rotation: -1, duration: 0.5, ease: 'power2.out' }, 1.0);
+OG.tlCabeza
+  .addLabel('zoom', 1.6)
+  .to('.lienzo', {
+    scale: 7, duration: 1.2, ease: 'power3.in',
+    transformOrigin: () => {
+      const r = OG.$('.revista-cara').getBoundingClientRect();
+      return `${innerWidth / 2 - r.width * 0.2}px ${innerHeight * 1.5 - r.height * 0.45}px`;
+    },
+  }, 'zoom')
+  .to('.papel-zoom', { opacity: 1, duration: 0.3 }, 2.5);
 /* ===== FIN PARTE DE VICKY ===== */
  
  
@@ -50,7 +179,63 @@ OG.$$('model-viewer').forEach((mv) => {
 /* ===== FIN PARTE DE SOFÍA ===== */
  
 /* ===== INTERFAZ (Vicky): menú, INFO y barra de recorrido ===== */
- 
+ const capa = OG.$('#capa-menu');
+const botonMenu = OG.$('.boton-menu');
+
+function abrirMenu() {
+  capa.classList.add('abierta');
+  botonMenu.setAttribute('aria-expanded', 'true');
+  OG.lenis.stop();
+  if (!OG.reducido) {
+    gsap.from(OG.$$('.pegs .peg', capa), { y: -innerHeight, rotation: () => gsap.utils.random(-40, 40), duration: 0.9, ease: 'bounce.out', stagger: 0.07 });
+  }
+  OG.$('.cerrar', capa).focus();
+}
+function cerrarMenu() {
+  if (!capa.classList.contains('abierta')) return;
+  capa.classList.remove('abierta');
+  botonMenu.setAttribute('aria-expanded', 'false');
+  OG.lenis.start();
+  botonMenu.focus();
+}
+botonMenu.addEventListener('click', abrirMenu);
+OG.$('.cerrar', capa).addEventListener('click', cerrarMenu);
+OG.$$('[data-ir]', capa).forEach((a) => a.addEventListener('click', cerrarMenu));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarMenu(); });
+
+/*  INFO: créditos y contacto (escritorio)  */
+const info = OG.$('dialog.info');
+OG.$('[data-info]').addEventListener('click', () => info.showModal());
+info.addEventListener('click', (e) => { if (e.target === info) info.close(); });
+
+/*  Barra de recorrido */
+const ui = OG.$('.ui');
+const textoSeccion = OG.$('.seccion-actual');
+let actual = -1;
+
+function barra() {
+  const tramos = [...OG.tramos].sort((a, b) => a.numero - b.numero);
+  if (!tramos.length) return;
+  const y = OG.lenis.scroll;
+  const inicios = tramos.map((t) => t.inicio()).concat(OG.fin());
+
+  let i = 0;
+  while (i < tramos.length - 1 && y >= inicios[i + 1]) i++;
+
+  const dentro = gsap.utils.clamp(0, 1, (y - inicios[i]) / (inicios[i + 1] - inicios[i] || 1));
+  const avance = gsap.utils.clamp(0, 1, (tramos[i].numero - 1 + dentro) / 8);
+  ui.style.setProperty('--avance', `${(avance * 100).toFixed(2)}%`);
+
+  if (i !== actual) {
+    actual = i;
+    textoSeccion.textContent = tramos[i].nombre;
+    ui.style.setProperty('--tinta-ui', tramos[i].tinta);
+  }
+}
+OG.lenis.on('scroll', barra);
+ScrollTrigger.addEventListener('refresh', barra);
+barra();
+
 /* ===== FIN INTERFAZ (Vicky) ===== */
  
 /*  Pegatinas arrastrables (solo con ratón)  */

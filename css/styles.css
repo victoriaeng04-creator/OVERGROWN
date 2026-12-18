@@ -51,7 +51,118 @@
 }
  
 /* ===== PARTE DE VICKY: interfaz (menú, INFO y barra), 01 Espacio, 02 El barrio y 03 Era pelo ===== */
- 
+/* ----- Interfaz: logo, menú de escritorio, menú móvil y tarjeta INFO ----- */
+@layer components {
+  .ui .logo { position: absolute; left: 24px; top: 20px; scale: .74; transform-origin: 0 0; }
+  .ui .logo span { display: flex; align-items: center; gap: 10px; width: 100%; padding-left: 14px; font-size: 22px; color: var(--color-tinta); }
+  .ui .logo img { width: 64px; height: 61px; }
+
+  .nav-escritorio .peg { position: absolute; }
+
+  .boton-menu { position: absolute; right: 14px; top: 10px; }
+  .capa-menu { position: fixed; inset: 0; z-index: 60; display: none; overflow: auto; background: var(--color-esmeralda); }
+  .capa-menu.abierta { display: block; }
+  .capa-menu .cerrar { position: absolute; right: 14px; top: 10px; z-index: 2; }
+  .capa-menu .pegs { position: relative; height: 640px; max-width: 1000px; margin: 0 auto; }
+  .capa-menu .pegs .peg { position: absolute; }
+  .capa-menu .datos { display: grid; gap: 14px; margin: 0 24px; padding: 16px 0 40px; border-top: 2px solid var(--color-papel); color: var(--color-papel); font-size: 15px; line-height: 1.45; }
+
+  /* El tamaño del botón MENÚ va en una variable del atributo style, por eso aquí hace falta !important */
+  @media (min-width: 768px) {
+    .boton-menu { --w: 108px !important; --h: 108px !important; font-size: 17px !important; }
+  }
+}
+@layer components {
+  dialog.info { margin: auto; width: calc(100% - 48px); max-width: 560px; padding: 0; border: 0; background: none; }
+  dialog.info::backdrop { background: rgb(10 20 64 / .55); }
+  .tarjeta-info { padding: 28px; border: 8px solid var(--color-papel); border-radius: 18px; outline: 3px solid var(--color-esmeralda);
+    background: var(--color-papel); line-height: 1.5; transform: rotate(-1.5deg); box-shadow: 6px 10px 0 rgb(22 22 22 / .3); }
+  .tarjeta-info h2 { margin-bottom: 14px; font-size: 40px; }
+  .tarjeta-info dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0 0 16px; }
+  .tarjeta-info dt { font-weight: 700; }
+  .tarjeta-info dd { margin: 0; }
+  .tarjeta-info form { margin-top: 16px; }
+}
+/* ----- Barra de recorrido ----- */
+@layer components {
+  .barra { position: absolute; left: 32px; right: 32px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; color: var(--tinta-ui, var(--color-papel)); transition: color .3s; }
+  .barra .centro { display: flex; align-items: center; gap: 16px; }
+  .pista { position: relative; width: 320px; height: 14px; }
+  .pista::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: currentColor; opacity: .25; }
+  .pista i { position: absolute; top: 2px; width: 2px; height: 10px; margin-left: -1px; background: currentColor; opacity: .55; }
+  .pista b { position: absolute; left: 0; top: 5px; width: var(--avance, 0%); height: 4px; background: currentColor; }
+  .pista b::after { content: ""; position: absolute; right: -6px; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
+  .barra-lateral { position: absolute; right: 3px; top: 120px; bottom: 120px; width: 9px; color: var(--tinta-ui, var(--color-papel)); transition: color .3s; }
+  .barra-lateral::before { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; background: currentColor; opacity: .25; }
+  .barra-lateral i { position: absolute; left: 0; width: 9px; height: 2px; margin-top: -1px; background: currentColor; opacity: .55; }
+  .barra-lateral b { position: absolute; top: 0; left: 3px; width: 4px; height: var(--avance, 0%); background: currentColor; }
+}
+
+/* ----- 01 · Espacio: portada y la Tierra en 3D ----- */
+@layer components {
+  .cielo { background: var(--color-noche) url(../img/escena/estrellas.svg) center / 900px auto; }
+
+  /* Portada: imagotipo y nombre a pantalla completa */
+  .portada { pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--color-papel); }
+  .portada .marca { display: flex; flex-direction: column; align-items: stretch; width: max-content; }
+  .portada .marca img { width: 100%; height: auto; }
+  .portada h1 { margin-top: 12px; font-family: var(--font-titular); font-size: min(10vw, 6.6vh); line-height: .9; }
+  .portada .etiqueta { margin-top: 24px; color: var(--color-acido); }
+
+  /* La Tierra (modelo 3D) y el palito con la etiqueta del estudio */
+  .tierra-caja { position: absolute; left: 50%; top: 47%; width: min(62vh, 82vw); aspect-ratio: 1; }
+  .tierra-caja model-viewer { width: 100%; height: 100%; --poster-color: transparent; background: none; }
+  .tierra-caja .carga { color: var(--color-acido); }
+  .marcador { position: absolute; left: 50%; top: 40%; width: 0; height: 0; pointer-events: none; }
+  .marcador .palo { position: absolute; left: -1px; bottom: 0; width: 3px; height: min(22vh, 180px); background: var(--color-papel); transform-origin: 50% 100%; }
+  .marcador .punto { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 3px solid var(--color-papel); border-radius: 50%; background: var(--color-bermellon); }
+  .marcador .cartel { position: absolute; left: -110px; bottom: min(22vh, 180px); width: 220px; padding: 14px 18px; border-radius: 6px; background: var(--color-papel);
+    transform: rotate(-3deg); transform-origin: 50% 100%; box-shadow: 3px 6px 0 rgb(22 22 22 / .28); }
+  .marcador .cartel strong { display: block; font-family: var(--font-titular); font-size: 16px; }
+  .marcador .cartel span { font-size: 12px; }
+  .aviso-giro { position: absolute; left: 0; right: 0; top: calc(47% + min(31vh, 41vw) + 6px); text-align: center; color: var(--color-acido); font-size: 10px; }
+  .texto-tierra { position: absolute; left: 0; right: 0; top: calc(47% + min(31vh, 41vw) + 32px); padding: 0 24px; text-align: center; color: var(--color-papel); font-size: 18px; }
+  .peg-llegados { position: absolute; right: 4%; top: 78%; scale: .8; }
+}
+/* ----- 02 · El barrio: nubes, ciudad y el tractor que corta el césped ----- */
+@layer components {
+  .nube { position: absolute; width: 60vw; opacity: 0; }
+
+  .ciudad { background: var(--color-cobalto); }
+  .ciudad .sol { position: absolute; right: 12%; top: 16%; width: clamp(100px, 15vw, 210px); }
+  .ciudad .edificios { position: absolute; left: 50%; bottom: 33%; width: auto; max-width: none; height: 40vh; }
+  .ciudad .suelo { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: var(--color-esmeralda); }
+}
+
+@layer components {
+  .cesped { position: absolute; left: 0; right: 0; bottom: 100%; height: clamp(70px, 13vh, 118px); background: url(../img/escena/cesped-corto.svg) repeat-x left bottom / auto 100%; }
+  .cesped.alto { background-image: url(../img/escena/cesped-alto.svg); clip-path: inset(0 0 0 var(--corte, 0%)); }
+  .tractor { position: absolute; left: 0; bottom: calc(100% - 26px); width: clamp(170px, 18vw, 260px); }
+  .ciudad .titulo { position: absolute; left: 5vw; bottom: 9vh; color: var(--color-acido); font-size: clamp(60px, 9vw, 130px); }
+}
+
+@layer components {
+  #cabeza .pantalla { background: var(--color-chicle); }
+  /* Lienzo de 150vh: la cámara baja 50vh, del pelo a la cara */
+  .lienzo { position: absolute; left: 0; top: 0; width: 100%; height: 150vh; }
+  .pelo { position: absolute; left: 0; right: 0; top: -2vh; height: 50vh; background: var(--color-esmeralda);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 90% 92%, 78% 66%, 66% 96%, 54% 70%, 42% 100%, 30% 68%, 18% 94%, 8% 70%, 0 86%); }
+  .pelo-texto { position: absolute; left: 5vw; top: 14vh; color: var(--color-acido); }
+  .pelo-texto h2 { font-size: clamp(34px, 5.4vw, 80px); }
+  .pelo-texto p { margin-top: 18px; color: var(--color-papel); }
+  .ojo { position: absolute; top: 67vh; width: clamp(160px, 23vw, 330px); height: auto; }
+  .ojo.i { left: 5%; }
+  .ojo.d { right: 5%; transform: scaleX(-1); }
+  .nariz { position: absolute; left: 50%; top: 82vh; width: clamp(70px, 7vw, 110px); translate: -50% 0; }
+}
+
+/*  03  La revista en las manos de la cara y el zoom al papel  */
+@layer components {
+  .revista-cara { position: absolute; left: 50%; bottom: 0; width: 122vw; height: auto; }
+}
+@layer components {
+  .papel-zoom { position: absolute; inset: 0; background: var(--color-papel); opacity: 0; }
+}
 /* ===== FIN PARTE DE VICKY ===== */
  
 /* ===== PARTE DE SERGIO: 04 Revista y 05 Servicios ===== */
