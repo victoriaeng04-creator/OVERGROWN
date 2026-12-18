@@ -88,7 +88,13 @@
 
 /* -----  SERVICIOS PARTE 5 ----- */
 @layer components {
-  #servicios .pantalla { background: var(--color-tinta); color: var(--color-papel); }
+  #servicios {position: relative;z-index: 2;margin-top: -4vh;}
+#servicios::before {content: "";position: absolute;left: 0;right: 0;top: -15px;height: 16px;
+background: radial-gradient(circle at 10px 16px,var(--color-tinta) 10px,transparent 10.5px );background-size: 20px 16px;background-repeat: repeat-x;
+
+#servicios .tijera-corte {position: absolute; right: 22%;top: -40px;z-index: 3;}
+  
+#servicios .pantalla { background: var(--color-tinta); color: var(--color-papel); }
   .pista-h { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; gap: 32px; padding: 0 5vw; }
   .intro-serv { flex: none; width: min(460px, 80vw); }
   .intro-serv h2 { font-size: clamp(52px, 6.4vw, 92px); }
