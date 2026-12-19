@@ -71,7 +71,9 @@ OG.$$('model-viewer').forEach((mv) => {
   .to(['.silla-texto', '.pista-giro'], { autoAlpha: 0, duration: 0.3 }, 'sentarse')
   .to('.silla-caja', { x: () => { const r = OG.$('.silla-caja').getBoundingClientRect(); return innerWidth / 2 - (r.left + r.width / 2); }, duration: 0.7, ease: 'power2.inOut' }, 'sentarse')
   .to(cam, { theta: 360, phi: 80, duration: 0.7, ease: 'power2.inOut' }, 'sentarse')
-
+  .to(cam, { fov: 7, y: 0.66, duration: 1.1, ease: 'power3.in' }, 3.0)
+  .to('.silla-caja', { scale: 1.6, duration: 1.1, ease: 'power3.in' }, 3.0)
+  .to('.velo-rojo', { opacity: 1, duration: 0.3 }, 3.8);
    const stSilla = ScrollTrigger.create({ trigger: '#silla', start: 'top top', end: '+=420%', pin: true, scrub: OG.scrub(), animation: tlSilla, invalidateOnRefresh: true });
    OG.tramo(6, '06 / 08 — Tu silla', '#161616', () => stSilla.start);
 /* ===== FIN PARTE DE SOFÍA ===== */
