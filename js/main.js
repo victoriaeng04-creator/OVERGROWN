@@ -65,6 +65,13 @@ OG.$$('model-viewer').forEach((mv) => {
      // las frases son pegatinas que caen una a una
      .from('.silla-texto .frase', { y: -innerHeight * 0.6, rotation: () => gsap.utils.random(-30, 30), autoAlpha: 0, duration: 0.5, ease: 'bounce.out', stagger: 0.3 }, 0.4)
      .from('.silla-texto .boton', { autoAlpha: 0, duration: 0.3 }, 1.8);
+     tlSilla
+ 
+  .addLabel('sentarse', 2.3)
+  .to(['.silla-texto', '.pista-giro'], { autoAlpha: 0, duration: 0.3 }, 'sentarse')
+  .to('.silla-caja', { x: () => { const r = OG.$('.silla-caja').getBoundingClientRect(); return innerWidth / 2 - (r.left + r.width / 2); }, duration: 0.7, ease: 'power2.inOut' }, 'sentarse')
+  .to(cam, { theta: 360, phi: 80, duration: 0.7, ease: 'power2.inOut' }, 'sentarse')
+
    const stSilla = ScrollTrigger.create({ trigger: '#silla', start: 'top top', end: '+=420%', pin: true, scrub: OG.scrub(), animation: tlSilla, invalidateOnRefresh: true });
    OG.tramo(6, '06 / 08 — Tu silla', '#161616', () => stSilla.start);
 /* ===== FIN PARTE DE SOFÍA ===== */
