@@ -92,6 +92,23 @@
   </section>
   <section id="cita" class="min-[900px]:grid-cols-[1fr_1.25fr]" aria-label="Pide cita">
     <div class="titulo"><h2 class="titular">PIDE<br>HORA.</h2><p>Elige servicio y día. Te escribimos en menos de 24 horas para confirmar la hora.</p></div>
+    <div class="peg-24 arrastrable min-[900px]:block"><span class="peg "  style="--w: 110px; --h: 110px; --r: -10deg; color: #161616; font-size: 20px;"><svg viewBox="0 0 220 220" aria-hidden="true" ><path d="M110.0,10.0 L127.8,32.0 L153.4,19.9 L159.9,47.5 L188.2,47.7 L182.1,75.3 L207.5,87.7 L190.0,110.0 L207.5,132.3 L182.1,144.7 L188.2,172.3 L159.9,172.5 L153.4,200.1 L127.8,188.0 L110.0,210.0 L92.2,188.0 L66.6,200.1 L60.1,172.5 L31.8,172.3 L37.9,144.7 L12.5,132.3 L30.0,110.0 L12.5,87.7 L37.9,75.3 L31.8,47.7 L60.1,47.5 L66.6,19.9 L92.2,32.0 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M110.0,10.0 L127.8,32.0 L153.4,19.9 L159.9,47.5 L188.2,47.7 L182.1,75.3 L207.5,87.7 L190.0,110.0 L207.5,132.3 L182.1,144.7 L188.2,172.3 L159.9,172.5 L153.4,200.1 L127.8,188.0 L110.0,210.0 L92.2,188.0 L66.6,200.1 L60.1,172.5 L31.8,172.3 L37.9,144.7 L12.5,132.3 L30.0,110.0 L12.5,87.7 L37.9,75.3 L31.8,47.7 L60.1,47.5 L66.6,19.9 L92.2,32.0 Z" fill="#F3F500"></path></svg><span>24 H</span></span></div>
+    <form class="formulario min-[900px]:grid-cols-2" novalidate>
+      <fieldset class="ancho min-[900px]:col-span-full"><legend>SERVICIO</legend>
+        <div class="servicios-opc"><input type="radio" name="servicio" id="s-corte" value="corte" checked><label for="s-corte"><i style="background: #FF321C"><img src="img/iconos/corte.svg" alt=""></i>Corte</label><input type="radio" name="servicio" id="s-color" value="color" ><label for="s-color"><i style="background: #F39DCE"><img src="img/iconos/color.svg" alt=""></i>Color</label><input type="radio" name="servicio" id="s-peinado" value="peinado" ><label for="s-peinado"><i style="background: #F3F500"><img src="img/iconos/peinado.svg" alt=""></i>Peinado</label><input type="radio" name="servicio" id="s-cuidado" value="cuidado" ><label for="s-cuidado"><i style="background: #00865E"><img src="img/iconos/cuidado.svg" alt=""></i>Cuidado</label></div>
+      </fieldset>
+      <label><span>NOMBRE</span><input type="text" name="nombre" autocomplete="name" required><small class="error" aria-live="polite"></small></label>
+      <label><span>EMAIL</span><input type="email" name="email" autocomplete="email" required><small class="error" aria-live="polite"></small></label>
+      <label><span>DÍA PREFERIDO</span><input type="date" name="dia" required><small class="error" aria-live="polite"></small></label>
+      <label><span>FRANJA</span><select name="franja"><option>Mañana (10:00–14:00)</option><option>Tarde (16:00–20:00)</option></select></label>
+      <label class="ancho min-[900px]:col-span-full"><span>CUÉNTANOS QUÉ QUIERES (O QUÉ NO)</span><textarea name="nota" rows="2"></textarea></label>
+      <label class="acepto ancho min-[900px]:col-span-full"><input type="checkbox" name="acepto" required> Acepto que OVERGROWN guarde mis datos solo para esta cita.</label>
+      <p class="error ancho min-[900px]:col-span-full" data-error-acepto aria-live="polite"></p>
+      <button type="submit" class="ancho min-[900px]:col-span-full">SOLICITAR CITA</button>
+      <div class="hecho ancho min-[900px]:col-span-full" role="status"><strong>¡HECHO!</strong>Te escribimos en menos de 24 horas.</div>
+    </form>
+  </section>
+
   </section>
    <!-- ===== FIN PARTE DE SOFÍA ===== -->
  </main>
