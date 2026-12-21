@@ -110,6 +110,29 @@ gsap.from('#cita .formulario > label, #cita .formulario > fieldset, #cita .formu
 
 const stCita = ScrollTrigger.create({ trigger: '#cita', start: 'top top' });
 OG.tramo(7, '07 / 08 — Cita', '#161616', () => stCita.start - innerHeight * 0.5);
+const capasFinales = ['#regreso .marcador', '#regreso .aviso-giro', '#regreso .texto-tierra', '#regreso .peg-llegados'];
+gsap.set('#regreso .tierra-caja', { xPercent: -50, yPercent: -50, autoAlpha: 0 });
+gsap.set(capasFinales, { autoAlpha: 0 });
+
+const tlRegreso = gsap.timeline({ defaults: { ease: 'none' } })
+  .fromTo('#regreso .tierra-caja', { scale: 0.5, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1, ease: 'power2.out', immediateRender: false }, 0.2)
+  .to(capasFinales, { autoAlpha: 1, duration: 0.3 }, 1.3)
+  .to({}, { duration: 0.6 });
+
+let saltando = false;
+const stRegreso = ScrollTrigger.create({
+  trigger: '#regreso', start: 'top top', end: '+=200%', pin: true, scrub: OG.scrub(), animation: tlRegreso, invalidateOnRefresh: true,
+  onUpdate: (self) => {
+    // con movimiento reducido no hay bucle
+    if (OG.reducido || saltando || self.direction < 0 || self.progress < 0.995 || !OG.puntoBloqueo) return;
+    saltando = true;
+    OG.lenis.scrollTo(OG.puntoBloqueo(), { immediate: true, force: true });
+    ScrollTrigger.update();
+    OG.alBloqueo();
+    requestAnimationFrame(() => (saltando = false));
+  },
+});
+OG.tramo(8, '08 / 08 — De vuelta', '#F4F2EC', () => stRegreso.start);
 /* ===== FIN PARTE DE SOFÍA ===== */
  
 /* ===== INTERFAZ (Vicky): menú, INFO y barra de recorrido ===== */
