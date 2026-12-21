@@ -101,4 +101,8 @@
   .hecho strong { display: block; color: var(--color-esmeralda); font-family: var(--font-titular); font-size: 40px; }
   .peg-24 { position: absolute; left: 30vw; top: 62vh; display: none; }
 }
+/* -----Vuelta al espacio----- */
+@layer components {
+  #regreso .pantalla { background: var(--color-noche); }
+}
 /* ===== FIN PARTE DE SOFÍA ===== */

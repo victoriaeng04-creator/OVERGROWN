@@ -109,6 +109,20 @@
     </form>
   </section>
 
+  <section id="regreso" class="relative" aria-label="Vuelta al espacio">
+    <div class="pantalla">
+      <div class="capa cielo"></div>
+      <div class="tierra-caja">
+        <model-viewer id="r-tierra" src="models/tierra.glb" alt="La Tierra en 3D. Arrástrala para girarla en horizontal." autoplay  disable-zoom disable-pan interaction-prompt="none"
+          camera-orbit="0deg 60deg 105%" min-camera-orbit="auto 60deg auto" max-camera-orbit="auto 60deg auto" field-of-view="30deg" exposure="1.1" touch-action="pan-y">
+          <div class="carga" slot="progress-bar"><img src="img/iconos/tijeras-carga.svg" alt=""><span class="etiqueta text-papel">CARGANDO LA TIERRA</span><div class="barra-carga"><b></b></div></div>
+        </model-viewer>
+        <div class="marcador"><div class="palo"></div><div class="punto"></div><div class="cartel md:-left-6 md:w-[260px] md:origin-bottom-left"><strong>ESTUDIO OVERGROWN®</strong><span>Calle del Césped, 12 | Murcia</span></div></div>
+      </div>
+      <p class="etiqueta aviso-giro"> ¡Nos has encontrado! </p>
+      <p class="texto-tierra">Baja a la Tierra para entrar a tu nueva peluquería favorita.</p>
+      <div class="peg-llegados md:right-auto md:left-[18%] md:top-[40%] md:scale-100"><span class="peg "  style="--w: 150px; --h: 150px; --r: -12deg; color: #161616; font-size: 14px;"><svg viewBox="0 0 220 220" aria-hidden="true" ><path d="M110.0,10.0 L127.8,32.0 L153.4,19.9 L159.9,47.5 L188.2,47.7 L182.1,75.3 L207.5,87.7 L190.0,110.0 L207.5,132.3 L182.1,144.7 L188.2,172.3 L159.9,172.5 L153.4,200.1 L127.8,188.0 L110.0,210.0 L92.2,188.0 L66.6,200.1 L60.1,172.5 L31.8,172.3 L37.9,144.7 L12.5,132.3 L30.0,110.0 L12.5,87.7 L37.9,75.3 L31.8,47.7 L60.1,47.5 L66.6,19.9 L92.2,32.0 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"></path><path d="M110.0,10.0 L127.8,32.0 L153.4,19.9 L159.9,47.5 L188.2,47.7 L182.1,75.3 L207.5,87.7 L190.0,110.0 L207.5,132.3 L182.1,144.7 L188.2,172.3 L159.9,172.5 L153.4,200.1 L127.8,188.0 L110.0,210.0 L92.2,188.0 L66.6,200.1 L60.1,172.5 L31.8,172.3 L37.9,144.7 L12.5,132.3 L30.0,110.0 L12.5,87.7 L37.9,75.3 L31.8,47.7 L60.1,47.5 L66.6,19.9 L92.2,32.0 Z" class="parpadeo" fill="#ED36DA"></path></svg><span>¡RECIÉN<br>LLEGADOS!</span></span></div>
+    </div>
   </section>
    <!-- ===== FIN PARTE DE SOFÍA ===== -->
  </main>
