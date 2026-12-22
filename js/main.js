@@ -170,7 +170,50 @@ OG.tlCabeza
  
  
 /* ===== PARTE DE SERGIO: 04 Revista y 05 Servicios ===== */
- 
+
+
+gsap.set('.libro', { xPercent: -50, yPercent: -50 });
+const anchoPagina = () => OG.$('.libro').offsetWidth / 2;
+const enMovil = (lado) => () => (OG.movil() ? (lado * anchoPagina()) / 2 : 0); 
+
+const tlRevista = gsap.timeline({ defaults: { ease: 'none' } })
+
+  .fromTo('#revista .pantalla', { backgroundColor: '#F4F2EC' }, { backgroundColor: '#F3F500', duration: 0.6 }, 0)
+  .from('.libro', { scale: 0.6, autoAlpha: 0, duration: 0.8, ease: 'power2.out' }, 0)
+
+  .fromTo('.libro', { x: enMovil(-1) }, { x: enMovil(1), duration: 1.2, ease: 'power1.inOut' }, 0.9)
+  .to('.hoja', { rotationY: -180, duration: 1.2, ease: 'power1.inOut' }, 0.9)
+  .fromTo('.hoja .frente', { boxShadow: '0 0 0 rgb(22 22 22 / 0)' }, { boxShadow: '-40px 20px 50px rgb(22 22 22 / .35)', duration: 0.6, yoyo: true, repeat: 1 }, 0.9)
+  .to('.libro', { x: enMovil(-1), duration: 0.8, ease: 'power1.inOut' }, 2.4)
+  .to({}, { duration: 0.4 });
+
+if (OG.escritorio && !OG.reducido) {
+  OG.$$('.reticula line').forEach((l) => { l.style.strokeDasharray = 3000; l.style.strokeDashoffset = 3000; });
+  tlRevista.to('.reticula line', { strokeDashoffset: 0, duration: 0.8, stagger: 0.03 }, 0.2);
+}
+
+const pliego = OG.$('.pliego');
+tlRevista.eventCallback('onUpdate', () => { pliego.textContent = tlRevista.time() > 1.5 ? 'PLIEGO 2 / 2' : 'PLIEGO 1 / 2'; });
+const stRevista = ScrollTrigger.create({ trigger: '#revista', start: 'top top', end: '+=320%', pin: true, scrub: OG.scrub(), animation: tlRevista, invalidateOnRefresh: true });
+OG.tramo(4, '04 / 08 — Revista', '#161616', () => stRevista.start - innerHeight * 0.3);
+
+/* ----- parte 5 tarjetas de servicios    ----- */
+const pistaH = OG.$('.pista-h');
+const recorrido = () => pistaH.scrollWidth - innerWidth;
+
+const tlServ = gsap.timeline({ defaults: { ease: 'none' } })
+  .to(pistaH, { x: () => -recorrido(), duration: 1 }, 0)
+  .to('.avance-serv b', { scaleX: 1, duration: 1 }, 0);
+const stServ = ScrollTrigger.create({
+  trigger: '#servicios', start: 'top top', end: () => '+=' + recorrido() * 1.8,
+  pin: true, scrub: OG.scrub(), animation: tlServ, invalidateOnRefresh: true,
+});
+const movH = tlServ.getChildren()[0];
+OG.$$('.tarjeta .icono').forEach((icono) => gsap.from(icono, {
+  rotation: -120, scale: 0.3, duration: 0.7, ease: 'back.out(1.6)',
+  scrollTrigger: { trigger: icono, containerAnimation: movH, start: 'left 85%', toggleActions: 'play none none reverse' },
+}));
+OG.tramo(5, '05 / 08 — Servicios', '#F4F2EC', () => stServ.start - innerHeight * 0.5);
 /* ===== FIN PARTE DE SERGIO ===== */
  
  
