@@ -169,4 +169,51 @@
 /* ===== FIN PARTE DE SERGIO ===== */
  
 /* ===== PARTE DE SOFÍA: 06 Tu silla, 07 Pide hora y 08 De vuelta ===== */
+/* ----- 06 · La silla en 3D y el zoom al asiento («Nos sentamos»). ----- */
+@layer components {
+  #silla .pantalla { background: var(--color-magenta); }
+  .silla-caja { position: absolute; left: 12vw; top: 24%; width: 76vw; height: 40vh; }
+  .silla-caja model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+  .silla-texto { position: absolute; left: 18px; right: 18px; top: 104px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .silla-texto h2 { margin-bottom: 6px; font-size: 56px; }
+  .silla-texto h2 em { font-style: normal; color: var(--color-acido); }
+  .silla-texto .frase { display: none; }
+  .silla-texto .frase.movil { display: inline-flex; }
+  .silla-texto .frase.movil:first-of-type { margin-top: 44vh; }
+  .silla-texto .boton { margin-top: 8px; padding: 14px 22px; border-radius: 999px; background: var(--color-tinta); color: var(--color-papel);
+    font-family: var(--font-titular); font-size: 13px; letter-spacing: .04em; text-decoration: none; transition: background-color .2s, color .2s; }
+  .silla-texto .boton:hover, .silla-texto .boton:focus-visible { background: var(--color-acido); color: var(--color-tinta); }
+  .pista-giro { position: absolute; left: 0; width: 100%; top: 66vh; text-align: center; font-size: 10px; }
+  .velo-rojo { position: absolute; inset: 0; background: var(--color-bermellon); opacity: 0; pointer-events: none; }
+
+}@layer components {
+  #cita { position: relative; display: grid; align-items: center; gap: 40px; min-height: 100vh; padding: 140px 5vw 110px; background: var(--color-bermellon); }
+  #cita .titulo h2 { font-size: clamp(60px, 9vw, 150px); color: var(--color-esmeralda); }
+  #cita .titulo p { max-width: 30ch; margin-top: 18px; font-size: 18px; line-height: 1.4; }
+  .formulario { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 28px; border: 3px solid var(--color-esmeralda); border-radius: 18px; background: var(--color-papel); }
+  .formulario fieldset { margin: 0; padding: 0; border: 0; }
+  .formulario legend, .formulario label > span { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 600; letter-spacing: .1em; }
+  .servicios-opc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .servicios-opc input { position: absolute; opacity: 0; }
+  .servicios-opc label { display: inline-flex; align-items: center; gap: 9px; padding: 5px 16px 5px 5px; border: 2px solid var(--color-esmeralda); border-radius: 999px; font-weight: 600; cursor: pointer; }
+  .servicios-opc label i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; }
+  .servicios-opc label img { width: 28px; height: 28px; }
+  .servicios-opc input:checked + label { background: var(--color-esmeralda); color: var(--color-papel); }
+  .servicios-opc input:focus-visible + label { outline: 3px solid var(--color-tinta); outline-offset: 2px; }
+  .formulario input:not([type=radio], [type=checkbox]), .formulario select, .formulario textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--color-esmeralda); border-radius: 10px; background: #fff; font: inherit; }
+  .formulario [aria-invalid=true] { border-color: var(--color-bermellon) !important; }
+  .formulario .error { display: block; min-height: 1em; margin-top: 4px; color: var(--color-bermellon); font-size: 13px; font-weight: 600; }
+  .formulario .acepto { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .formulario button[type=submit] { padding: 16px; border: 0; border-radius: 999px; background: var(--color-esmeralda); color: var(--color-papel); font-family: var(--font-titular); font-size: 14px; letter-spacing: .06em; cursor: pointer; transition: background-color .2s; }
+  .formulario button[type=submit]:hover, .formulario button[type=submit]:focus-visible { background: var(--color-tinta); }
+  .servicios-opc label:hover { background: rgb(0 134 94 / .12); }
+  .hecho { display: none; padding: 40px 10px; text-align: center; }
+  .hecho.visible { display: block; }
+  .hecho strong { display: block; color: var(--color-esmeralda); font-family: var(--font-titular); font-size: 40px; }
+  .peg-24 { position: absolute; left: 30vw; top: 62vh; display: none; }
+}
+/* -----Vuelta al espacio----- */
+@layer components {
+  #regreso .pantalla { background: var(--color-noche); }
+}
 /* ===== FIN PARTE DE SOFÍA ===== */
